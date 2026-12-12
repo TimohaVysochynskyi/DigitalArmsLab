@@ -16,8 +16,8 @@
 | SPEC | Суть | Пріор. | Залежить | Зона | Ресурс | Статус | Сесія / PR |
 |---|---|---|---|---|---|---|---|
 | [000](SPEC-000-green-lint.md) | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | в роботі | spec-000-lint |
-| [001](SPEC-001-vercel-spa-rewrite.md) | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | в роботі | spec-001-vercel |
-| [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | в роботі | spec-002-arsenal |
+| [001](SPEC-001-vercel-spa-rewrite.md) | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | на рев'ю | [PR #1](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/1) — перевірити маршрути на preview (закритий входом Vercel) |
+| [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | на рев'ю | [PR #2](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/2) — числа АКМ звіряє команда |
 | 003 | Робоча форма фідбеку (yup + сервіс прийому), прибрати соцмережі-заглушки | P1 | рішення № 1 | `ContactSection/*` | — | чернетка | |
 | 004 | Новий кліп покрокового розбирання АКМ (7 кроків) у Blender | P1 | рішення № 2 | `models-src/akm.glb`, `public/models/akm*` | blender | чернетка | |
 | 005 | Покроковий режим на ScenePage: кроки, підписи, вперед/назад | P1 | 004 | `pages/ScenePage/*`, `features/arsenal/*` | — | чернетка | |
@@ -34,3 +34,7 @@
 
 ## 3. Знахідки
 Сюди планувальник переносить «Нові знахідки» з PR. Формат: файл:рядок — сценарій — важливість — з якого PR.
+
+- `src/pages/ScenePage/ui/WeaponInfoDrawer` — відкрита панель «?» стоїть за лівим краєм екрана: CSS — заготовка (так і на `main`). Довідку на сайті не видно взагалі. **Важливо до 15.12.** Верстка — зона власника. — PR #2
+- `src/App.tsx` — немає маршруту `*`: хибна адреса показує порожню сторінку з шапкою замість 404. — незначно — PR #1
+- Після SPA-rewrite відсутній файл повертає `index.html` з кодом 200: завантажувач моделі падає з помилкою розбору замість «не знайдено». — незначно — PR #1

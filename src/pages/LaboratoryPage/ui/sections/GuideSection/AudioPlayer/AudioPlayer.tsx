@@ -48,7 +48,18 @@ const AudioPlayer = ({ src, className, onPlayChange }: AudioPlayerProps) => {
   const isDisabled = !src;
 
   const onPlayChangeRef = useRef(onPlayChange);
-  onPlayChangeRef.current = onPlayChange;
+  useLayoutEffect(() => {
+    onPlayChangeRef.current = onPlayChange;
+  }, [onPlayChange]);
+
+  // Нова зброя — доріжка з початку і на паузі; без src плеєр лишається без хвилі.
+  const [prevSrc, setPrevSrc] = useState(src);
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setProgress(0);
+    setIsPlaying(false);
+    if (!src) setPeaks([]);
+  }
 
   const changePlaying = useCallback((next: boolean) => {
     setIsPlaying(next);
@@ -70,10 +81,7 @@ const AudioPlayer = ({ src, className, onPlayChange }: AudioPlayerProps) => {
 
   // Профіль гучності нової доріжки. Старий лишається на екрані, доки не приїде новий.
   useEffect(() => {
-    if (!src) {
-      setPeaks([]);
-      return;
-    }
+    if (!src) return;
 
     let isCurrent = true;
     void loadWaveform(src).then((loaded) => {
@@ -85,17 +93,16 @@ const AudioPlayer = ({ src, className, onPlayChange }: AudioPlayerProps) => {
     };
   }, [src]);
 
-  /* Нова зброя — доріжка з початку і на паузі. Клінап зупиняє попередній елемент:
-     без нього відʼєднаний <audio> (перехід на дрона) продовжував би грати. */
+  /* Клінап зупиняє попередній елемент: без нього відʼєднаний <audio> (перехід на дрона)
+     продовжував би грати. */
   useEffect(() => {
     const audio = audioRef.current;
 
-    setProgress(0);
-    changePlaying(false);
     if (audio) audio.currentTime = 0;
+    onPlayChangeRef.current?.(false);
 
     return () => audio?.pause();
-  }, [src, changePlaying]);
+  }, [src]);
 
   /* Прогрес знімаємо покадрово, а не з timeupdate: той спрацьовує 4 рази на секунду
      і риски перемикались би ривками. */

@@ -15,9 +15,9 @@
 
 | SPEC | Суть | Пріор. | Залежить | Зона | Ресурс | Статус | Сесія / PR |
 |---|---|---|---|---|---|---|---|
-| 000 | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | чернетка | |
-| 001 | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | чернетка | |
-| 002 | Дані арсеналу: довідка Ф-1 (ключ `f1`), текст і ТТХ саме АКМ | P0 | контент від команди | `features/arsenal/model/*` | — | чернетка | |
+| [000](SPEC-000-green-lint.md) | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | готово до роботи | |
+| [001](SPEC-001-vercel-spa-rewrite.md) | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | готово до роботи | |
+| [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | готово до роботи | |
 | 003 | Робоча форма фідбеку (yup + сервіс прийому), прибрати соцмережі-заглушки | P1 | рішення № 1 | `ContactSection/*` | — | чернетка | |
 | 004 | Новий кліп покрокового розбирання АКМ (7 кроків) у Blender | P1 | рішення № 2 | `models-src/akm.glb`, `public/models/akm*` | blender | чернетка | |
 | 005 | Покроковий режим на ScenePage: кроки, підписи, вперед/назад | P1 | 004 | `pages/ScenePage/*`, `features/arsenal/*` | — | чернетка | |

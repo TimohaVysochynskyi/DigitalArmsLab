@@ -11,7 +11,8 @@ export const WEAPON_DETAILS_MOCK: Record<WeaponId, WeaponDetails> = {
     specs: [
       {
         aspect: "Вага",
-        value: "3,1 кг (з порожнім магазином), 3,6 кг (зі спорядженим)",
+        value:
+          "3,1 кг (без багнета, з порожнім легкосплавним магазином), 3,6 кг (зі спорядженим)",
       },
       { aspect: "Довжина ствола", value: "415 мм" },
       { aspect: "Темп вогню", value: "~600 п/хв" },

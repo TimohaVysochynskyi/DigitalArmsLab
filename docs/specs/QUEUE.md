@@ -15,7 +15,7 @@
 
 | SPEC | Суть | Пріор. | Залежить | Зона | Ресурс | Статус | Сесія / PR |
 |---|---|---|---|---|---|---|---|
-| [000](SPEC-000-green-lint.md) | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | в роботі | spec-000-lint |
+| [000](SPEC-000-green-lint.md) | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | на рев'ю | [PR #3](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/3) — плавність слайдера й хвилі глянути на телефоні |
 | [001](SPEC-001-vercel-spa-rewrite.md) | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | на рев'ю | [PR #1](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/1) — перевірити маршрути на preview (закритий входом Vercel) |
 | [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | на рев'ю | [PR #2](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/2) — числа АКМ звіряє команда |
 | 003 | Робоча форма фідбеку (yup + сервіс прийому), прибрати соцмережі-заглушки | P1 | рішення № 1 | `ContactSection/*` | — | чернетка | |

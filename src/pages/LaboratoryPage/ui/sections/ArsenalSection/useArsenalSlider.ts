@@ -33,6 +33,12 @@ export type ArsenalSlider = {
   handleTransitionEnd: (event: TransitionEvent<HTMLDivElement>) => void;
 };
 
+type SliderStart = {
+  weapons: Weapon[];
+  initialWeaponId?: string;
+  index: number;
+};
+
 const wrap = (value: number, length: number) =>
   length ? ((value % length) + length) % length : 0;
 
@@ -86,11 +92,7 @@ export const useArsenalSlider = (
   /* Стартова одиниця: середня копія списку, зсунута на потрібну одиницю. Вибір стає
      активним одразу під час рендера, а трек — на сторінку, у якій ця одиниця лежить:
      розмір вікна відомий лише з CSS, тож позицію ставить layout-ефект до першого кадру. */
-  const [start, setStart] = useState<{
-    weapons: Weapon[];
-    initialWeaponId?: string;
-    index: number;
-  } | null>(null);
+  const [start, setStart] = useState<SliderStart | null>(null);
 
   if (
     total &&

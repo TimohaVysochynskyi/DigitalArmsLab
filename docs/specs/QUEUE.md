@@ -25,7 +25,7 @@
 | [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | злито | [PR #5](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/5) |
 | [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | злито | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
-| [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | на рев'ю | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
+| [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | злито | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 

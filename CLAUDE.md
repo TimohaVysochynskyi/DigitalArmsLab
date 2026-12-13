@@ -130,6 +130,7 @@
   - Зупинка на межі кроку: `field_strip` стоїть на `paused`, `useFieldStripPlayback` сам веде `action.time` до цілі й присвоює її точно. Нова ціль замінює стару, довгі перельоти ≤ `FIELD_STRIP_MAX_SEEK`. Тогл розбирання викликає `release`. Вхід із розібраного стану стартує з кінця кліпу (та сама поза, що й кінець `diassemble`).
   - Ракурс кроку: необов'язкове `view` у `FieldStripStep` → `ViewControls` перелітає туди механізмом скидання виду (`focusOrbit`); без `view` — назад у `DEFAULT_ORBIT`. Поки задано лише для кроку 5 (зворотний механізм).
   - Панель кроку: >1280 поруч із тулбаром; ≤1280 на місці підпису; ≤768 під «назад»; ≤600 фіксована висота, в'ювер під панеллю.
+  - Кнопки тулбара на ≤600 — 44 px (тач-ціль), не менше.
 - 3D HomePage: `shared/Scene3D` (fixed overlay, z-index −1, dpr [1,2], IBL через `<Environment>`+Lightformers) + `pages/HomePage/ui/scene/` (DroneModel, AkmModel, HomeScene, useHomeChoreography, math, types). Оркестрація — GSAP ScrollTrigger у HomePage; спільний мутабельний `Choreo` (без ре-рендерів) + `featuresStep` (React-стан для картки).
   - Розмір моделей адаптивний за еталоном (як ScenePage): `REF` 1920×1080 + коефіцієнт `min(1, w/1920, h/1080)`; на 1920 — як задизайнено, нижче плавно меншає за меншим виміром. Дрон — `sizeFrac` від висоти еталона; АКМ — вписування у `REF_SLOT` (розміри боксів на 1920) × коефіцієнт. DOM-бокси слотів дають лише ЦЕНТР (позицію); їхній CSS-розмір не впливає на масштаб, лише має не давати горизонтального скролу (CTA `min(940px,49vw)`, Features `max-width` на ≤1024).
   - Дрон: у Hero позиція І розмір беруться з DOM-боксу `#drone-slot-hero` (порожній absolute-div у HeroSection; `left/top` = центр дрона, `width/height` = габарит) — композиція Hero тюниться в CSS, у TS лише поза. Далі десктоп (>768) — Hero→About(вправо на 30% менший, поворот вліво) + легкий ховер. Мобайл (≤768, `gsap.matchMedia`) — спуск СТРОГО по центру через About (фаза 1), тоді доворот у вид ЗГОРИ (top-down, ×1.5, сталий скейл) в окремій геп-зоні `#drone-gap` між About і Features (фаза 2, `choreo.droneGap`; висота зони — `min(72vw,380px)` у HomePage.module.css). Поріг 768 продубльовано в трьох місцях (`MOBILE_MAX_WIDTH` у DroneModel, matchMedia у useHomeChoreography, `.droneGap`) — міняти разом; в АКМ свій поріг 600 під верстку Features. Пози Hero (десктоп 3/4 носом вправо-вниз, мобайл майже фронтально) — `TUNE.heroPose`, кути в порядку Euler `ZXY`: yaw навколо власної вертикалі → pitch до/від камери → roll у площині екрана. Рух хореографії ЗГЛАДЖЕНИЙ `damp` (`TUNE.glide`) — дрон плавно «допливає» до цілі скролу, а не прибитий до неї покадрово (як АКМ).
@@ -141,15 +142,13 @@
   - Тюнити наживо: `SLOT_TUNE` (AkmModel), `DRONE_TUNE` (DroneModel).
 
 - Панель «?» (`WeaponInfoDrawer`): fixed справа під хедером, ≤600 — на всю ширину, висота інсетами, внутрішній скрол. `top: 60px` дублює висоту хедера (`Header.module.css .headerWrapper`) — міняти разом.
-- Форма ContactSection — фіча `features/feedback` (Web3Forms). Ключ у `VITE_WEB3FORMS_KEY`: Vercel (Production + Preview) і локально `.env.local`; без ключа форма пише «Форму ще не налаштовано». `yup` тут вантажиться ліниво (`loadFeedbackValidationSchema()`), щоб не роздувати перший чанк HomePage (29 → 69 КБ) — для форм на HomePage так і робити. Соцмережі прибрано до появи реальних акаунтів.
+- Форма ContactSection — фіча `features/feedback` (Web3Forms). Ключ у `VITE_WEB3FORMS_KEY`: Vercel (Production + Preview) і локально `.env.local`; без ключа форма пише «Форму ще не налаштовано». `yup` тут вантажиться ліниво (`loadFeedbackValidationSchema()`), щоб не роздувати перший чанк HomePage (29 → 69 КБ) — для форм на HomePage так і робити. Соцмережі (і тут, і в бургер-меню) прибрано до появи реальних акаунтів.
 - OG: `public/og.jpg` (кадр 6.5 с із `hero-bg.mp4`) + OG/Twitter-теги з абсолютними URL прода в `<head>`.
 
 Хостинг: SPA-rewrite у `vercel.json` (усі шляхи → `/index.html`, реальні файли з `dist/` мають пріоритет). Наслідок: відсутній файл ресурсу віддається як `index.html` з кодом 200 — при налагодженні дивитись Content-Type, а не статус.
 
 Відомі дефекти (аудит 12.12.2026, ще не виправлені):
-- `MobileMenu.tsx`: у бургер-меню досі соцмережі з `href="#"`.
 - Гід у Лабораторії — статична картинка; дронів без озвучки.
-- Кнопки тулбара ScenePage на ≤600 — 36 px (тач-ціль має бути 44).
 
 Не готово / далі:
 - Розбирання Ф-1 та AR-15 (перший рівень) з наявних моделей.

@@ -69,7 +69,8 @@
   line-height: 120%;
   color: var(--secondary-light-color);
 }
-.contactLink {
+.contactLink,
+.contactValue {
   font-family: "FixelDisplay-Regular";
   font-size: 20px;
   line-height: 120%;
@@ -77,29 +78,7 @@
   text-decoration: none;
 }
 
-.socialsWrapper {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.socialsList {
-  list-style-type: none;
-  display: flex;
-  gap: 16px;
-}
-.socialsIcon {
-  width: 40px;
-  height: 40px;
-  fill: var(--secondary-color);
-  transition: 0.2s;
-}
-.socialsIcon:hover {
-  fill: var(--secondary-light-color);
-}
-
-.contactTitle,
-.socialsTitle {
+.contactTitle {
   font-family: "FixelDisplay-SemiBold";
   font-weight: 600;
   font-size: 24px;
@@ -212,6 +191,27 @@
   cursor: not-allowed;
 }
 
+.honeypot {
+  display: none;
+}
+
+.formStatus {
+  margin-top: -14px;
+  font-family: "FixelDisplay-Regular";
+  font-size: 16px;
+  line-height: 120%;
+  color: var(--secondary-light-color);
+}
+.formStatus:empty {
+  margin-top: -38px;
+}
+.formStatusSuccess {
+  color: var(--accent-extralight-color);
+}
+.formStatusError {
+  color: var(--accent-light-color);
+}
+
 /**** RESPONSIVE ****/
 
 @media screen AND (max-width: 1280px) {
@@ -256,11 +256,9 @@
   .contactText {
     font-size: 16px;
   }
-  .contactLink {
+  .contactLink,
+  .contactValue {
     font-size: 16px;
-  }
-  .socialsTitle {
-    font-size: 24px;
   }
 
   .buttonWrapper {

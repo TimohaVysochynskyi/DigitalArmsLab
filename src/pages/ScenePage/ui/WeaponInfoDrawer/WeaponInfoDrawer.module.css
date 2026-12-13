@@ -1,52 +1,222 @@
-/* Стилі — за тобою. Класи-заготовки, щоб розмітка вже була підключена.
-   .drawerOpen — стан відкритого дравера (додається поверх .drawer). */
+/* Висота — інсетами, не vh: на телефоні низ лишається досяжним, поки видно адресну панель.
+   top = висота хедера (60px), хедер лишається над панеллю. */
 .drawer {
+  position: fixed;
+  top: 60px;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 40vw);
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--black-color);
+  border-left: 1px solid var(--secondary-light-color);
+  color: var(--white-color);
+
+  transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
 }
 
 .drawerOpen {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0s;
 }
 
 .header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 24px 20px 32px;
+  border-bottom: 1px solid var(--secondary-dark-color);
 }
 
 .title {
+  font-family: "FixelDisplay-Regular";
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 110%;
+  overflow-wrap: anywhere;
 }
 
 .meta {
+  margin-top: 8px;
+  font-family: "FixelText-Regular";
+  font-size: 16px;
+  line-height: 120%;
+  color: var(--secondary-light-color);
 }
 
 .close {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid var(--secondary-light-color);
+  background-color: transparent;
+  color: var(--white-color);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close:hover {
+  border-color: var(--accent-light-color);
+  box-shadow: 0 0 6.8px 0 var(--accent-extralight-color);
+  color: var(--accent-extralight-color);
+}
+.close:active {
+  border-color: var(--accent-medium-color);
+  box-shadow: none;
+  color: var(--accent-light-color);
+}
+.close:focus-visible {
+  outline: none;
+  border-color: var(--accent-light-color);
+  color: var(--accent-extralight-color);
 }
 
 .closeIcon {
+  width: 20px;
+  height: 20px;
 }
 
 .content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 32px 40px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary-dark-color) transparent;
 }
 
 .section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .sectionTitle {
+  font-family: "NotoSansMono-Medium";
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 120%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-light-color);
 }
 
 .text {
+  font-family: "FixelText-Regular";
+  font-size: 16px;
+  line-height: 150%;
 }
 
 .specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .spec {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--secondary-dark-color);
+}
+.spec:first-child {
+  border-top: 1px solid var(--secondary-dark-color);
 }
 
 .specAspect {
+  font-family: "FixelText-Regular";
+  font-size: 15px;
+  line-height: 135%;
+  color: var(--secondary-light-color);
 }
 
 .specValue {
+  font-family: "FixelText-Medium";
+  font-size: 15px;
+  line-height: 135%;
+  color: var(--white-color);
+  overflow-wrap: anywhere;
 }
 
 .sources {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .source {
+  display: inline-block;
+  padding: 4px 0;
+  font-family: "NotoSansMono-Medium";
+  font-size: 14px;
+  line-height: 120%;
+  color: var(--white-color);
+  text-decoration: underline;
+  text-decoration-color: var(--secondary-color);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+.source:hover {
+  color: var(--accent-light-color);
+  text-decoration-color: var(--accent-light-color);
+}
+.source:focus-visible {
+  outline: 1px solid var(--accent-light-color);
+  outline-offset: 4px;
+  color: var(--accent-extralight-color);
+}
+
+/**** RESPONSIVE ****/
+
+@media screen and (max-width: 600px) {
+  .drawer {
+    width: 100%;
+    border-left: none;
+  }
+  .header {
+    padding: 16px 16px 16px 24px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .content {
+    padding: 20px 24px 32px;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawerOpen {
+    transition: none;
+  }
 }

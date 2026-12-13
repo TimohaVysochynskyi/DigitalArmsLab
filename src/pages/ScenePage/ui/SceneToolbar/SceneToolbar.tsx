@@ -10,6 +10,10 @@ type SceneToolbarProps = {
   hasAssembly: boolean;
   isDisassembled: boolean;
   onToggleAssembly: () => void;
+  /** Є кроки й кліп покрокового розбирання — інакше кнопку режиму не показуємо. */
+  hasFieldStrip: boolean;
+  isFieldStrip: boolean;
+  onToggleFieldStrip: () => void;
 };
 
 const SceneToolbar = ({
@@ -21,6 +25,9 @@ const SceneToolbar = ({
   hasAssembly,
   isDisassembled,
   onToggleAssembly,
+  hasFieldStrip,
+  isFieldStrip,
+  onToggleFieldStrip,
 }: SceneToolbarProps) => {
   return (
     <div className={`${css.toolbar} ${className}`}>
@@ -62,7 +69,41 @@ const SceneToolbar = ({
         </svg>
       </button>
 
-      {hasAssembly && (
+      {hasFieldStrip && (
+        <button
+          type="button"
+          className={css.button}
+          onClick={onToggleFieldStrip}
+          aria-pressed={isFieldStrip}
+          aria-label={
+            isFieldStrip
+              ? "Вийти з покрокового розбирання"
+              : "Покрокове розбирання"
+          }
+          title={
+            isFieldStrip
+              ? "Вийти з покрокового розбирання"
+              : "Покрокове розбирання"
+          }
+        >
+          <svg
+            className={css.icon}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 5.5h2.5v2.5H3zM3 16h2.5v2.5H3z" />
+            <path d="M10 6.75h11M10 12h11M10 17.25h11" />
+            <path d="M3.5 12l1 1 2-2" />
+          </svg>
+        </button>
+      )}
+
+      {hasAssembly && !isFieldStrip && (
         <button
           type="button"
           className={css.button}

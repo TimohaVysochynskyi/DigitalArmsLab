@@ -2,6 +2,7 @@
    у сферичних координатах (радіус/нахил/азимут), тож камера повертається по дузі. */
 
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -27,10 +28,14 @@ import {
   type ModelProjection,
 } from "./viewer.math";
 
+type Orbit = { theta: number; phi: number };
+
 type ViewControlsProps = {
   autoRotate: boolean;
   /** Змінюється щоразу, коли треба повернутись до дефолтного виду. */
   resetSignal: number;
+  /** Ракурс, у який треба перелетіти (крок розбирання); null — повернення в дефолт. */
+  focusOrbit: Orbit | null;
   /** Обмір моделі; поки null — кадрування ще не рахуємо. */
   projection: ModelProjection | null;
 };
@@ -39,16 +44,19 @@ type ResetState = {
   time: number;
   from: Spherical;
   fromTarget: Vector3;
+  to: Orbit;
 };
 
 const ViewControls = ({
   autoRotate,
   resetSignal,
+  focusOrbit,
   projection,
 }: ViewControlsProps) => {
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const reset = useRef<ResetState | null>(null);
   const currentFit = useRef(0);
+  const hadFocus = useRef(false);
   const { camera, size } = useThree();
 
   const scratch = useMemo(() => new Spherical(), []);
@@ -96,26 +104,41 @@ const ViewControls = ({
     control.update();
   }, [fit, camera, scratch]);
 
-  useEffect(() => {
-    const control = controls.current;
-    if (!resetSignal || !control) return;
+  const flyTo = useCallback(
+    (to: Orbit) => {
+      const control = controls.current;
+      if (!control) return;
 
-    reset.current = {
-      time: 0,
-      from: new Spherical().setFromVector3(
-        camera.position.clone().sub(control.target),
-      ),
-      fromTarget: control.target.clone(),
-    };
-    control.enabled = false;
-  }, [resetSignal, camera]);
+      reset.current = {
+        time: 0,
+        from: new Spherical().setFromVector3(
+          camera.position.clone().sub(control.target),
+        ),
+        fromTarget: control.target.clone(),
+        to,
+      };
+      control.enabled = false;
+    },
+    [camera],
+  );
+
+  useEffect(() => {
+    if (resetSignal) flyTo(DEFAULT_ORBIT);
+  }, [resetSignal, flyTo]);
+
+  // Дефолтний вид повертаємо лише тоді, коли попередній крок мав свій ракурс.
+  useEffect(() => {
+    if (focusOrbit) flyTo(focusOrbit);
+    else if (hadFocus.current) flyTo(DEFAULT_ORBIT);
+    hadFocus.current = Boolean(focusOrbit);
+  }, [focusOrbit, flyTo]);
 
   useFrame((_, delta) => {
     const control = controls.current;
     if (!control) return;
 
     const state = reset.current;
-    control.autoRotate = autoRotate && !state;
+    control.autoRotate = autoRotate && !state && !focusOrbit;
     if (!state) return;
 
     state.time = Math.min(1, state.time + delta / RESET_DURATION);
@@ -127,9 +150,9 @@ const ViewControls = ({
         scratch.set(
           state.from.radius +
             (currentFit.current - state.from.radius) * progress,
-          state.from.phi + (DEFAULT_ORBIT.phi - state.from.phi) * progress,
+          state.from.phi + (state.to.phi - state.from.phi) * progress,
           state.from.theta +
-            shortestAngle(state.from.theta, DEFAULT_ORBIT.theta) * progress,
+            shortestAngle(state.from.theta, state.to.theta) * progress,
         ),
       )
       .add(control.target);

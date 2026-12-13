@@ -6,6 +6,7 @@ import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
 import { StudioEnvironment } from "@/shared/Scene3D";
 import Loader from "@/shared/Loader";
+import type { FieldStripView } from "@/features/arsenal";
 import WeaponModel from "./WeaponModel";
 import ViewControls from "./ViewControls";
 import { CAMERA_FAR, CAMERA_FOV, CAMERA_NEAR } from "./viewer.config";
@@ -16,9 +17,14 @@ type WeaponViewerProps = {
   className?: string;
   modelUrl: string;
   isDisassembled: boolean;
+  /** Ціль кліпу покрокового розбирання, с; null — режим вимкнено. */
+  fieldStripTime: number | null;
   autoRotate: boolean;
   resetSignal: number;
+  /** Ракурс поточного кроку розбирання; null — дефолтний вид. */
+  focusOrbit: FieldStripView | null;
   onAssemblyAvailable: (isAvailable: boolean) => void;
+  onFieldStripAvailable: (isAvailable: boolean) => void;
   /** Ручне втручання користувача — привід зупинити автообертання. */
   onUserInteract: () => void;
 };
@@ -27,9 +33,12 @@ const WeaponViewer = ({
   className = "",
   modelUrl,
   isDisassembled,
+  fieldStripTime,
   autoRotate,
   resetSignal,
+  focusOrbit,
   onAssemblyAvailable,
+  onFieldStripAvailable,
   onUserInteract,
 }: WeaponViewerProps) => {
   const { active } = useProgress();
@@ -63,7 +72,9 @@ const WeaponViewer = ({
           <WeaponModel
             url={modelUrl}
             isDisassembled={isDisassembled}
+            fieldStripTime={fieldStripTime}
             onAssemblyAvailable={onAssemblyAvailable}
+            onFieldStripAvailable={onFieldStripAvailable}
             onMeasure={setProjection}
           />
         </Suspense>
@@ -71,6 +82,7 @@ const WeaponViewer = ({
         <ViewControls
           autoRotate={autoRotate}
           resetSignal={resetSignal}
+          focusOrbit={focusOrbit}
           projection={projection}
         />
       </Canvas>

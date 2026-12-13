@@ -26,7 +26,7 @@
 | [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | злито | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 | [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | злито | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
-| [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | в роботі | сесія `spec-011-og-image` |
+| [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | на рев'ю | [PR #11](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/11) — модель ~50% ширини: у SPEC «60–70%» суперечило квадрату 630×630, пріоритет квадрата |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 

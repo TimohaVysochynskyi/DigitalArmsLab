@@ -3,7 +3,6 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px;
-  width: 460px;
 
   border: 1px solid var(--secondary-light-color);
   background-color: var(--black-color);
@@ -97,9 +96,11 @@
   .panel {
     gap: 12px;
     padding: 16px;
-    width: 100%;
   }
   .body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     gap: 4px;
   }
   .counter {

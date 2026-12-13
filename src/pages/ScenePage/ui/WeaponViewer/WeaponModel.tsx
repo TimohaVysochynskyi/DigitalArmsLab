@@ -104,32 +104,6 @@ const WeaponModel = ({
     );
   }, [scene, fit, onMeasure]);
 
-  useEffect(() => {
-    if (isFieldStrip || isDisassembled === appliedDisassembled.current) return;
-    appliedDisassembled.current = isDisassembled;
-
-    // Немає окремого кліпу збирання — програємо розбирання у зворотному напрямку.
-    const name = isDisassembled
-      ? clips.disassemble
-      : (clips.assemble ?? clips.disassemble);
-    const action = name ? actions[name] : null;
-    if (!action) return;
-
-    for (const key in actions) {
-      if (key !== name) actions[key]?.fadeOut(FADE);
-    }
-
-    const isReversed = !isDisassembled && !clips.assemble;
-    const duration = action.getClip().duration;
-
-    action.reset();
-    action.setLoop(LoopOnce, 1);
-    action.clampWhenFinished = true;
-    action.timeScale = isReversed ? -1 : 1;
-    action.time = isReversed ? duration : 0;
-    action.fadeIn(FADE).play();
-  }, [isDisassembled, isFieldStrip, actions, clips]);
-
   // Розібрану тоглом модель режим кроків підхоплює з кінця кліпу (там та сама поза).
   const startFieldStrip = useCallback(() => {
     for (const key in actions) {
@@ -143,12 +117,39 @@ const WeaponModel = ({
     return wasDisassembled && action ? action.getClip().duration : 0;
   }, [actions, clips]);
 
-  useFieldStripPlayback(
+  const releaseFieldStrip = useFieldStripPlayback(
     (clips.fieldStrip && actions[clips.fieldStrip]) || null,
     fieldStripTime,
     startFieldStrip,
     FADE,
   );
+
+  useEffect(() => {
+    if (isFieldStrip || isDisassembled === appliedDisassembled.current) return;
+    appliedDisassembled.current = isDisassembled;
+
+    // Немає окремого кліпу збирання — програємо розбирання у зворотному напрямку.
+    const name = isDisassembled
+      ? clips.disassemble
+      : (clips.assemble ?? clips.disassemble);
+    const action = name ? actions[name] : null;
+    if (!action) return;
+
+    releaseFieldStrip();
+    for (const key in actions) {
+      if (key !== name) actions[key]?.fadeOut(FADE);
+    }
+
+    const isReversed = !isDisassembled && !clips.assemble;
+    const duration = action.getClip().duration;
+
+    action.reset();
+    action.setLoop(LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.timeScale = isReversed ? -1 : 1;
+    action.time = isReversed ? duration : 0;
+    action.fadeIn(FADE).play();
+  }, [isDisassembled, isFieldStrip, actions, clips, releaseFieldStrip]);
 
   return (
     <group ref={root} scale={fit.scale}>

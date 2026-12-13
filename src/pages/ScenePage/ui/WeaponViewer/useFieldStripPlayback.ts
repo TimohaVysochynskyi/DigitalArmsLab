@@ -3,9 +3,10 @@
 
 /* Покроковий режим: кліп `field_strip` стоїть на паузі, а його час ведемо самі — до цілі
    і рівно в неї, без перельоту, тож модель зупиняється точно на межі кроку. Нова ціль
-   замінює стару з поточного місця. Ціль null — повернення в 0 (зібрано) і згасання. */
+   замінює стару з поточного місця. Ціль null — повернення в 0 (зібрано) і згасання.
+   Повертає release: інший кліп забирає модель, і наступний вхід стартує наново. */
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { LoopOnce, type AnimationAction } from "three";
 import { FIELD_STRIP_MAX_SEEK } from "./viewer.config";
@@ -77,4 +78,8 @@ export const useFieldStripPlayback = (
 
     action.time += Math.sign(distance) * step;
   });
+
+  return useCallback(() => {
+    state.current.isActive = false;
+  }, []);
 };

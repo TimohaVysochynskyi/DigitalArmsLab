@@ -57,7 +57,7 @@ const ScenePage = () => {
           <>
             <WeaponViewer
               key={weapon.id}
-              className={css.viewer}
+              className={`${css.viewer} ${stripStep !== null ? css.viewerStrip : ""}`}
               modelUrl={weapon.modelUrl}
               isDisassembled={controls.isDisassembled}
               fieldStripTime={

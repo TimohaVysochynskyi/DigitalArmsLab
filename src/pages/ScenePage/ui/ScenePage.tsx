@@ -67,6 +67,9 @@ const ScenePage = () => {
               }
               autoRotate={controls.isAutoRotating}
               resetSignal={controls.resetSignal}
+              focusOrbit={
+                (stripStep !== null && stripSteps?.[stripStep]?.view) || null
+              }
               onAssemblyAvailable={controls.setHasAssembly}
               onFieldStripAvailable={controls.setHasFieldStrip}
               onUserInteract={controls.stopAutoRotate}

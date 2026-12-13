@@ -4,6 +4,7 @@ export { useFieldStripSteps } from "./hooks/use-field-strip-steps";
 export type {
   ArsenalData,
   FieldStripStep,
+  FieldStripView,
   Weapon,
   WeaponCategory,
   WeaponCategoryId,

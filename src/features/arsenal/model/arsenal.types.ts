@@ -52,6 +52,12 @@ export type ArsenalData = {
   weapons: Weapon[];
 };
 
+/** Орбіта камери (сферичні кути, радіани) — та сама система, що й DEFAULT_ORBIT сцени. */
+export type FieldStripView = {
+  theta: number;
+  phi: number;
+};
+
 /** Крок покрокового (неповного) розбирання. */
 export type FieldStripStep = {
   title: string;
@@ -60,4 +66,6 @@ export type FieldStripStep = {
   clipEnd: number | null;
   /** Пояснення, чому крок не показано в моделі. */
   note?: string;
+  /** Ракурс, з якого деталь кроку видно; немає — дефолтний вид. */
+  view?: FieldStripView;
 };

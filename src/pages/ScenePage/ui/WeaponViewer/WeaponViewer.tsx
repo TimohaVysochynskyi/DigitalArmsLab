@@ -6,6 +6,7 @@ import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
 import { StudioEnvironment } from "@/shared/Scene3D";
 import Loader from "@/shared/Loader";
+import type { FieldStripView } from "@/features/arsenal";
 import WeaponModel from "./WeaponModel";
 import ViewControls from "./ViewControls";
 import { CAMERA_FAR, CAMERA_FOV, CAMERA_NEAR } from "./viewer.config";
@@ -20,6 +21,8 @@ type WeaponViewerProps = {
   fieldStripTime: number | null;
   autoRotate: boolean;
   resetSignal: number;
+  /** Ракурс поточного кроку розбирання; null — дефолтний вид. */
+  focusOrbit: FieldStripView | null;
   onAssemblyAvailable: (isAvailable: boolean) => void;
   onFieldStripAvailable: (isAvailable: boolean) => void;
   /** Ручне втручання користувача — привід зупинити автообертання. */
@@ -33,6 +36,7 @@ const WeaponViewer = ({
   fieldStripTime,
   autoRotate,
   resetSignal,
+  focusOrbit,
   onAssemblyAvailable,
   onFieldStripAvailable,
   onUserInteract,
@@ -78,6 +82,7 @@ const WeaponViewer = ({
         <ViewControls
           autoRotate={autoRotate}
           resetSignal={resetSignal}
+          focusOrbit={focusOrbit}
           projection={projection}
         />
       </Canvas>

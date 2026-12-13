@@ -23,11 +23,13 @@
    Тека tools/ у .gitignore, бо це бінарник під конкретну платформу. */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { rotateGlbY } from "./rotate-glb.mjs";
+import { stripMorphTargets } from "./strip-morph-targets.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sources = join(root, "models-src");
@@ -42,8 +44,16 @@ const GLTFPACK = process.env.GLTFPACK ?? join(root, "tools", "gltfpack.exe");
    там, де модель лежить у своєму .glb інакше, ніж решта: АКМ довший за інших на 90° по Y,
    і без цього довороту сцена не мала б спільного ракурсу для всіх одиниць. Стосується
    ТІЛЬКИ збірки для ScenePage: HomePage кадрує АКМ власною хореографією. */
+/* stripTargets — HomePage не грає покроковий field_strip (SPEC-004), а кожен морф-таргет у three
+   додає шар Float32-текстури, що будується на першому кадрі АКМ: 210 → ~400 мс на вході у
+   Features (CPU×4). Тому її збірка — без таргетів fs_* і без цього кліпу. */
 const MODELS = [
-  { source: "akm", target: "akm.ktx2.glb", textureLimit: 1024 },
+  {
+    source: "akm",
+    target: "akm.ktx2.glb",
+    textureLimit: 1024,
+    stripTargets: { prefix: "fs_", animations: ["field_strip"] },
+  },
   { source: "mavic", target: "drone.ktx2.glb", textureLimit: 1024 },
 
   { source: "akm", target: "akm-2048.ktx2.glb", textureLimit: 2048, rotateY: -180 },
@@ -66,21 +76,27 @@ if (!existsSync(GLTFPACK)) {
   process.exit(1);
 }
 
-for (const { source, target, textureLimit, rotateY } of MODELS) {
-  const from = join(sources, `${source}.glb`);
+for (const { source, target, textureLimit, rotateY, stripTargets } of MODELS) {
+  const original = join(sources, `${source}.glb`);
   const to = join(output, target);
 
-  if (!existsSync(from)) {
-    console.error(`Немає вихідної моделі: ${from}`);
+  if (!existsSync(original)) {
+    console.error(`Немає вихідної моделі: ${original}`);
     process.exit(1);
   }
 
-  process.stdout.write(`${target}: ${mb(from)} МБ → `);
+  const from = stripTargets ? join(tmpdir(), `dal-${target}.src.glb`) : original;
+  if (stripTargets) {
+    await stripMorphTargets(original, from, stripTargets.prefix, stripTargets.animations);
+  }
+
+  process.stdout.write(`${target}: ${mb(original)} МБ → `);
   execFileSync(
     GLTFPACK,
     ["-i", from, "-o", to, "-tc", "-tq", "9", "-tl", String(textureLimit), "-c"],
     { stdio: ["ignore", "ignore", "inherit"] },
   );
+  if (stripTargets) rmSync(from);
   if (rotateY) rotateGlbY(to, rotateY);
   console.log(`${mb(to)} МБ${rotateY ? `, доворот ${rotateY}°` : ""}`);
 }

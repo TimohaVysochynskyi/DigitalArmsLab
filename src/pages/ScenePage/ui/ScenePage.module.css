@@ -94,10 +94,7 @@
 }
 
 .drawer {
-  position: absolute;
   z-index: 4;
-  right: 200%;
-  top: 0;
 }
 
 /**** RESPONSIVE ****/

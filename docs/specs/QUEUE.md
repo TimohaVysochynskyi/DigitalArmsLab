@@ -18,10 +18,13 @@
 | [000](SPEC-000-green-lint.md) | Зелений гейт: 5 помилок lint `react-hooks` без зміни поведінки | P0 | — | `useArsenalSlider.ts`, `AudioPlayer.tsx` | — | злито | [PR #3](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/3) |
 | [001](SPEC-001-vercel-spa-rewrite.md) | Пряме посилання й оновлення сторінки на Vercel (SPA-rewrite) | P0 | — | `vercel.json` | — | злито | [PR #1](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/1) |
 | [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | злито | [PR #2](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/2) |
-| 003 | Робоча форма фідбеку (yup + сервіс прийому), прибрати соцмережі-заглушки | P1 | рішення № 1 | `ContactSection/*` | — | чернетка | |
-| 004 | Новий кліп покрокового розбирання АКМ (7 кроків) у Blender | P1 | рішення № 2 | `models-src/akm.glb`, `public/models/akm*` | blender | чернетка | |
-| 005 | Покроковий режим на ScenePage: кроки, підписи, вперед/назад | P1 | 004 | `pages/ScenePage/*`, `features/arsenal/*` | — | чернетка | |
+| [003](SPEC-003-feedback-form.md) | Форма фідбеку надсилає через Web3Forms; соцмережі-заглушки прибрано | P1 | ключ у Vercel (власник, паралельно) | `features/feedback/**`, `ContactSection/*` | — | готово до роботи | |
+| [004](SPEC-004-akm-field-strip-clip.md) | Кліп `field_strip`: 7 кроків по 1 с, запікає скрипт у `models-src/akm.glb` | P1 | — | `scripts/bake-field-strip.mjs`, `models-src/akm.glb`, `public/models/akm*.ktx2.glb` | — | готово до роботи | |
+| [005](SPEC-005-field-strip-mode.md) | Покроковий режим на ScenePage: 8 кроків, Далі/Назад, пояснення | P1 | 004 | `pages/ScenePage/**` (крім drawer), `features/arsenal/model/*` | — | чекає 004 | |
 | 006 | Фікси за результатами тесту команди на телефонах | P1 | звіт команди | визначиться | — | чернетка | |
+| [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | готово до роботи | |
+| [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | готово до роботи (наступна хвиля) | |
+| [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | готово до роботи | |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 
@@ -29,8 +32,10 @@
 
 | № | Питання | Варіанти / рекомендація | Відповідь |
 |---|---|---|---|
-| 1 | Куди йдуть відправлені форми фідбеку | безкоштовний сервіс форм (Web3Forms / Formspree) · Google Form · mailto | |
-| 2 | Як назвати новий кліп і чи лишати старий `diassemble` | Рекомендація: новий кліп `field_strip`, а `diassemble`/`assemble` лишити — на них тримається хореографія HomePage (скраб у CTA). Треба доповнити принцип у CLAUDE.md списком кліпів | |
+| 1 | Куди йдуть відправлені форми фідбеку | безкоштовний сервіс форм (Web3Forms / Formspree) · Google Form · mailto | Web3Forms, ключ у `VITE_WEB3FORMS_KEY` (13.12) |
+| 2 | Як назвати новий кліп і чи лишати старий `diassemble` | Рекомендація: новий кліп `field_strip`, а `diassemble`/`assemble` лишити — на них тримається хореографія HomePage (скраб у CTA). Треба доповнити принцип у CLAUDE.md списком кліпів | `field_strip`, старі лишаються (13.12). Запікає скрипт, не Blender-реекспорт |
+
+| 3 | Хто верстає панель «?» | агент за SPEC · власник | Агент за SPEC-007 (13.12) |
 
 ## 3. Знахідки
 Сюди планувальник переносить «Нові знахідки» з PR. Формат: файл:рядок — сценарій — важливість — з якого PR.

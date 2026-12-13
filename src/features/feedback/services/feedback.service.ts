@@ -1,13 +1,12 @@
 /* Web3Forms: https://docs.web3forms.com/getting-started/api-reference */
 
-import type { FeedbackPayload } from "../model/feedback.types";
+import type {
+  FeedbackPayload,
+  Web3FormsResponse,
+} from "../model/feedback.types";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const SUBJECT = "DigitalArmsLab — фідбек";
-
-type Web3FormsResponse = {
-  success?: boolean;
-};
 
 export const sendFeedback = async ({
   name,

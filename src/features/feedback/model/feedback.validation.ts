@@ -33,7 +33,10 @@ export const loadFeedbackValidationSchema = () =>
           .max(2000, "Не більше 2000 символів"),
       })
       .required(),
-  ));
+  ).catch(() => {
+    schemaPromise = null;
+    throw new Error("Не вдалося завантажити форму. Перевірте інтернет і спробуйте ще раз");
+  }));
 
 export type FeedbackValidationResult =
   | { data: FeedbackFormValues; errors: null }

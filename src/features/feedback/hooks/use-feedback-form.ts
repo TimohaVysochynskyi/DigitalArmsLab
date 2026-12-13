@@ -27,7 +27,9 @@ export const useFeedbackForm = () => {
     setValues(next);
     if (status === "success") setStatus("idle");
     if (isSubmitted) {
-      void validateFeedback(next).then((result) => setErrors(result.errors ?? {}));
+      validateFeedback(next)
+        .then((result) => setErrors(result.errors ?? {}))
+        .catch(() => undefined);
     }
   };
 
@@ -43,16 +45,13 @@ export const useFeedbackForm = () => {
 
       setStatus("sending");
       setSubmitError(null);
-
-      try {
-        await sendFeedback({ ...data, botcheck });
-        setValues(feedbackInitialValues);
-        setIsSubmitted(false);
-        setStatus("success");
-      } catch (error) {
-        setSubmitError(error instanceof Error ? error.message : SEND_ERROR);
-        setStatus("error");
-      }
+      await sendFeedback({ ...data, botcheck });
+      setValues(feedbackInitialValues);
+      setIsSubmitted(false);
+      setStatus("success");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : SEND_ERROR);
+      setStatus("error");
     } finally {
       isBusy.current = false;
     }

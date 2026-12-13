@@ -18,8 +18,10 @@ const ContactSection = () => {
     botcheck,
     setField,
     setBotcheck,
+    preload,
     submit,
   } = useFeedbackForm();
+  const isSending = status === "sending";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -100,7 +102,12 @@ const ContactSection = () => {
           </div>
 
           <div className={css.formWrapper}>
-            <form className={css.form} onSubmit={handleSubmit} noValidate>
+            <form
+              className={css.form}
+              onSubmit={handleSubmit}
+              onFocus={preload}
+              noValidate
+            >
               <div className={css.formGroup}>
                 <div className={css.labelWrapper}>
                   <label htmlFor="name" className={css.label}>
@@ -117,6 +124,7 @@ const ContactSection = () => {
                   className={css.input}
                   placeholder="Як до вас звертатись"
                   autoComplete="name"
+                  disabled={isSending}
                   value={values.name}
                   onChange={(event) => setField("name", event.target.value)}
                   aria-invalid={Boolean(errors.name)}
@@ -137,6 +145,7 @@ const ContactSection = () => {
                   name="message"
                   className={`${css.input} ${css.textarea}`}
                   placeholder="Розкажи детальніше — що саме на думці"
+                  disabled={isSending}
                   value={values.message}
                   onChange={(event) => setField("message", event.target.value)}
                   aria-invalid={Boolean(errors.message)}
@@ -167,9 +176,9 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   className={css.button}
-                  disabled={status === "sending"}
+                  disabled={isSending}
                 >
-                  {status === "sending" ? "Надсилаємо…" : "Надіслати фідбек"}
+                  {isSending ? "Надсилаємо…" : "Надіслати фідбек"}
                 </button>
 
                 <svg

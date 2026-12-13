@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { sendFeedback } from "../services/feedback.service";
 import {
   feedbackInitialValues,
+  loadFeedbackValidationSchema,
   validateFeedback,
 } from "../model/feedback.validation";
 import type {
@@ -33,6 +34,10 @@ export const useFeedbackForm = () => {
     }
   };
 
+  const preload = () => {
+    loadFeedbackValidationSchema().catch(() => undefined);
+  };
+
   const submit = async () => {
     if (isBusy.current) return;
     isBusy.current = true;
@@ -41,7 +46,10 @@ export const useFeedbackForm = () => {
       setIsSubmitted(true);
       const { data, errors: nextErrors } = await validateFeedback(values);
       setErrors(nextErrors ?? {});
-      if (!data) return;
+      if (!data) {
+        setStatus("idle");
+        return;
+      }
 
       setStatus("sending");
       setSubmitError(null);
@@ -65,6 +73,7 @@ export const useFeedbackForm = () => {
     botcheck,
     setField,
     setBotcheck,
+    preload,
     submit,
   };
 };

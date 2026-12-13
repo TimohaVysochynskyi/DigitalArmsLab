@@ -23,7 +23,7 @@
 | [005](SPEC-005-field-strip-mode.md) | Покроковий режим на ScenePage: 8 кроків, Далі/Назад, пояснення | P1 | 004 | `pages/ScenePage/**` (крім drawer), `features/arsenal/model/*` | — | в роботі | spec-005-steps |
 | 006 | Фікси за результатами тесту команди на телефонах | P1 | звіт команди | визначиться | — | чернетка | |
 | [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | злито | [PR #5](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/5) |
-| [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | в роботі | spec-008-not-found |
+| [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | на рев'ю | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
@@ -50,3 +50,4 @@
 - `MobileMenu.tsx`: у бургер-меню досі соцмережі з `href="#"` — середня (видно з телефона) — PR #6
 - Панель «?» на 601–768 і в горизонтальній орієнтації телефона вузька (240–337 px) — можливо, потрібен планшетний брейкпоінт — PR #5
 - `feedback`: схема yup вантажиться ліниво (`loadFeedbackValidationSchema()`), щоб не роздувати перший чанк HomePage (29 → 69 КБ) — відхилення від конвенції, погоджує власник — PR #6
+- На сторінці «не знайдено» футер лишається нижче екрана — зайвий вертикальний скрол; правка в Layout — низька — PR #8

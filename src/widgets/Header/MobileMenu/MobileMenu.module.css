@@ -167,21 +167,6 @@
   text-decoration: none;
 }
 
-.socialsList {
-  list-style: none;
-  display: flex;
-  gap: 16px;
-}
-.socialsIcon {
-  width: 28px;
-  height: 28px;
-  fill: var(--secondary-light-color);
-  transition: 0.2s;
-}
-.socialsIcon:hover {
-  fill: var(--white-color);
-}
-
 .footer {
   display: flex;
   flex-direction: column;

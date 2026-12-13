@@ -35,7 +35,7 @@ export const ARSENAL_MOCK_DATA: ArsenalData = {
       categoryId: "rifles",
       name: "АКМ",
       country: "СРСР",
-      year: 1954,
+      year: 1959,
       image: akmImage,
       audioUrl: akmAudio,
       modelUrl: sceneModel("akm"),

@@ -33,6 +33,12 @@ export type ArsenalSlider = {
   handleTransitionEnd: (event: TransitionEvent<HTMLDivElement>) => void;
 };
 
+type SliderStart = {
+  weapons: Weapon[];
+  initialWeaponId?: string;
+  index: number;
+};
+
 const wrap = (value: number, length: number) =>
   length ? ((value % length) + length) % length : 0;
 
@@ -83,24 +89,36 @@ export const useArsenalSlider = (
   const activeWeapon = weapons[wrap(activeSlideIndex, total)] ?? null;
   const activeCategoryId = weapons[wrap(position, total)]?.categoryId ?? "";
 
-  /* Стартова позиція: середня копія списку, зсунута на потрібну одиницю. Вибір стає
-     активним, а трек — на сторінку, у якій ця одиниця лежить (розмір вікна читаємо з CSS
-     тим самим способом, що й measure(), який уже відпрацював у цьому ж коміті). */
-  useEffect(() => {
-    if (!total) return;
+  /* Стартова одиниця: середня копія списку, зсунута на потрібну одиницю. Вибір стає
+     активним одразу під час рендера, а трек — на сторінку, у якій ця одиниця лежить:
+     розмір вікна відомий лише з CSS, тож позицію ставить layout-ефект до першого кадру. */
+  const [start, setStart] = useState<SliderStart | null>(null);
 
+  if (
+    total &&
+    (start?.weapons !== weapons || start.initialWeaponId !== initialWeaponId)
+  ) {
     const requested = initialWeaponId ?? readLastWeaponId();
     const index = Math.max(
       0,
       weapons.findIndex((weapon) => weapon.id === requested),
     );
+
+    setStart({ weapons, initialWeaponId, index });
+    setIsAnimated(false);
+    setActiveSlideIndex(total + index);
+  }
+
+  useLayoutEffect(() => {
+    if (!start) return;
+
     const viewport = trackRef.current?.parentElement;
     const perPage = viewport ? readVisibleSlides(viewport) : 1;
 
-    setIsAnimated(false);
-    setPosition(total + pageStart(weapons, index, perPage));
-    setActiveSlideIndex(total + index);
-  }, [total, weapons, initialWeaponId]);
+    setPosition(
+      start.weapons.length + pageStart(start.weapons, start.index, perPage),
+    );
+  }, [start]);
 
   useEffect(() => {
     if (activeWeapon) rememberWeaponId(activeWeapon.id);
@@ -146,12 +164,7 @@ export const useArsenalSlider = (
   );
 
   // Перервана анімація не віддає transitionend — страхуємось від дрейфу позиції.
-  useEffect(() => {
-    if (!total) return;
-    if (position >= 0 && position < COPIES * total) return;
-
-    rebase(position);
-  }, [position, total, rebase]);
+  if (total && (position < 0 || position >= COPIES * total)) rebase(position);
 
   useEffect(() => {
     if (isAnimated) return;

@@ -1,12 +1,22 @@
 export type WeaponCategoryId = string;
 
+export type WeaponId =
+  | "akm"
+  | "ar15"
+  | "makarov"
+  | "beretta-92"
+  | "f1"
+  | "m67"
+  | "fpv"
+  | "mavic";
+
 export type WeaponCategory = {
   id: WeaponCategoryId;
   name: string;
 };
 
 export type Weapon = {
-  id: string;
+  id: WeaponId;
   categoryId: WeaponCategoryId;
   name: string;
   country: string;

@@ -20,7 +20,7 @@
 | [002](SPEC-002-arsenal-data.md) | Дані арсеналу: тип `WeaponId`, довідка Ф-1, текст і ТТХ саме АКМ (числа звіряє команда в PR) | P0 | — | `features/arsenal/model/*`, `arsenal.service.ts` | — | злито | [PR #2](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/2) |
 | [003](SPEC-003-feedback-form.md) | Форма фідбеку надсилає через Web3Forms; соцмережі-заглушки прибрано | P1 | ключ у Vercel (власник, паралельно) | `features/feedback/**`, `ContactSection/*` | — | злито | [PR #6](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/6) |
 | [004](SPEC-004-akm-field-strip-clip.md) | Кліп `field_strip`: 7 кроків по 1 с, запікає скрипт у `models-src/akm.glb` | P1 | — | `scripts/bake-field-strip.mjs`, `scripts/prepare-models.mjs`, `models-src/akm.glb`, `public/models/akm*.ktx2.glb` | — | злито | [PR #7](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/7) |
-| [005](SPEC-005-field-strip-mode.md) | Покроковий режим на ScenePage: 8 кроків, Далі/Назад, пояснення | P1 | 004 | `pages/ScenePage/**` (крім drawer), `features/arsenal/model/*` | — | в роботі | spec-005-steps |
+| [005](SPEC-005-field-strip-mode.md) | Покроковий режим на ScenePage: 8 кроків, Далі/Назад, пояснення | P1 | 004 | `pages/ScenePage/**` (крім drawer), `features/arsenal/model/*` | — | на рев'ю | [PR #9](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/9) — тексти кроків звіряє команда |
 | 006 | Фікси за результатами тесту команди на телефонах | P1 | звіт команди | визначиться | — | чернетка | |
 | [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | злито | [PR #5](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/5) |
 | [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | на рев'ю | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
@@ -51,3 +51,5 @@
 - Панель «?» на 601–768 і в горизонтальній орієнтації телефона вузька (240–337 px) — можливо, потрібен планшетний брейкпоінт — PR #5
 - `feedback`: схема yup вантажиться ліниво (`loadFeedbackValidationSchema()`), щоб не роздувати перший чанк HomePage (29 → 69 КБ) — відхилення від конвенції, погоджує власник — PR #6
 - На сторінці «не знайдено» футер лишається нижче екрана — зайвий вертикальний скрол; правка в Layout — низька — PR #8
+- Крок 5 (зворотний механізм) з дефолтного ракурсу майже не видно: деталь їде вздовж погляду камери. **Важливо для демо 15.12** — PR #9
+- Кнопки тулбара на ≤600 — 36 px замість 44 (тач-ціль) — верстка — PR #9

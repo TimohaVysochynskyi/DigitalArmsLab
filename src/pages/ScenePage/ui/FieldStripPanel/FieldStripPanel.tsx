@@ -52,7 +52,7 @@ const FieldStripPanel = ({
         </button>
         <button
           type="button"
-          className={`${css.button} ${css.restart}`}
+          className={css.button}
           onClick={() => onStepChange(0)}
           disabled={isFirst}
         >

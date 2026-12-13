@@ -140,6 +140,26 @@
 
 @media screen and (max-width: 1024px) {
   .stripPanel {
-    width: 360px;
+    width: 380px;
+  }
+}
+
+/* Вузький екран: панель кроку — під посиланням «назад», де над моделлю є вільне місце;
+   низ зайнятий підписом і тулбаром. */
+@media screen and (max-width: 768px) {
+  .stripPanel {
+    top: 72px;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    max-width: 460px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .stripPanel {
+    top: 60px;
+    right: 0;
+    max-width: none;
   }
 }

@@ -16,9 +16,12 @@ type WeaponViewerProps = {
   className?: string;
   modelUrl: string;
   isDisassembled: boolean;
+  /** Ціль кліпу покрокового розбирання, с; null — режим вимкнено. */
+  fieldStripTime: number | null;
   autoRotate: boolean;
   resetSignal: number;
   onAssemblyAvailable: (isAvailable: boolean) => void;
+  onFieldStripAvailable: (isAvailable: boolean) => void;
   /** Ручне втручання користувача — привід зупинити автообертання. */
   onUserInteract: () => void;
 };
@@ -27,9 +30,11 @@ const WeaponViewer = ({
   className = "",
   modelUrl,
   isDisassembled,
+  fieldStripTime,
   autoRotate,
   resetSignal,
   onAssemblyAvailable,
+  onFieldStripAvailable,
   onUserInteract,
 }: WeaponViewerProps) => {
   const { active } = useProgress();
@@ -63,7 +68,9 @@ const WeaponViewer = ({
           <WeaponModel
             url={modelUrl}
             isDisassembled={isDisassembled}
+            fieldStripTime={fieldStripTime}
             onAssemblyAvailable={onAssemblyAvailable}
+            onFieldStripAvailable={onFieldStripAvailable}
             onMeasure={setProjection}
           />
         </Suspense>

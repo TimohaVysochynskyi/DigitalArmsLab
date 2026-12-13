@@ -51,3 +51,13 @@ export type ArsenalData = {
   /** Порядок = порядок categories: зброя однієї категорії йде поспіль. */
   weapons: Weapon[];
 };
+
+/** Крок покрокового (неповного) розбирання. */
+export type FieldStripStep = {
+  title: string;
+  description: string;
+  /** Час кліпу `field_strip`, у якому крок завершено; null — крок без анімації. */
+  clipEnd: number | null;
+  /** Пояснення, чому крок не показано в моделі. */
+  note?: string;
+};

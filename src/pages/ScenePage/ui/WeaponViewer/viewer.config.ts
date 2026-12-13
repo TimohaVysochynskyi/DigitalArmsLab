@@ -38,3 +38,10 @@ export const ASSEMBLY_CLIPS = {
   disassemble: ["diassemble", "disassemble", "розбирання"],
   assemble: ["assemble", "збирання"],
 };
+
+/** Назва покрокового кліпу неповного розбирання (SPEC-004: крок k = [k−1, k] с). */
+export const FIELD_STRIP_CLIPS = ["field_strip"];
+
+/* Крок за кроком кліп іде у власному темпі (1 с на крок). Довгий переліт (почати спочатку,
+   вихід із режиму) прискорюється так, щоб тривати не довше за це значення, с. */
+export const FIELD_STRIP_MAX_SEEK = 1.5;

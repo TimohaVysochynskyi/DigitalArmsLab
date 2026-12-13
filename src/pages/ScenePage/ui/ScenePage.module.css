@@ -130,3 +130,16 @@
     gap: 12px;
   }
 }
+
+.stripPanel {
+  position: absolute;
+  z-index: 3;
+  right: 72px;
+  bottom: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .stripPanel {
+    width: 360px;
+  }
+}

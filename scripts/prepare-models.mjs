@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { rotateGlbY } from "./rotate-glb.mjs";
-import { stripMorphTargets } from "./strip-morph-targets.mjs";
+import { sortTexturesBySource, stripMorphTargets } from "./strip-morph-targets.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sources = join(root, "models-src");
@@ -91,12 +91,16 @@ for (const { source, target, textureLimit, rotateY, stripTargets } of MODELS) {
   }
 
   process.stdout.write(`${target}: ${mb(original)} МБ → `);
-  execFileSync(
-    GLTFPACK,
-    ["-i", from, "-o", to, "-tc", "-tq", "9", "-tl", String(textureLimit), "-c"],
-    { stdio: ["ignore", "ignore", "inherit"] },
-  );
-  if (stripTargets) rmSync(from);
+  try {
+    execFileSync(
+      GLTFPACK,
+      ["-i", from, "-o", to, "-tc", "-tq", "9", "-tl", String(textureLimit), "-c"],
+      { stdio: ["ignore", "ignore", "inherit"] },
+    );
+  } finally {
+    if (stripTargets) rmSync(from, { force: true });
+  }
+  if (stripTargets) sortTexturesBySource(to);
   if (rotateY) rotateGlbY(to, rotateY);
   console.log(`${mb(to)} МБ${rotateY ? `, доворот ${rotateY}°` : ""}`);
 }

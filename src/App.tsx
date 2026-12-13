@@ -6,6 +6,7 @@ import Loader from "./shared/Loader";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const LaboratoryPage = lazy(() => import("./pages/LaboratoryPage"));
 const ScenePage = lazy(() => import("./pages/ScenePage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
             <Route path="/" element={<HomePage />} />
             <Route path="/lab" element={<LaboratoryPage />} />
             <Route path="/lab/:weaponId" element={<ScenePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Layout>
       </Suspense>

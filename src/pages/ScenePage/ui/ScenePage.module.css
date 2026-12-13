@@ -110,6 +110,7 @@
     padding: 92px 24px 48px 24px;
   }
   .infoWrapper {
+    z-index: 3;
     display: flex;
     flex-direction: column-reverse;
     gap: 44px;
@@ -128,5 +129,61 @@
     max-width: 360px;
     padding: 12px 16px;
     gap: 12px;
+  }
+}
+
+.stripPanel {
+  position: absolute;
+  z-index: 3;
+  right: 72px;
+  bottom: 0;
+  width: 460px;
+}
+
+/* Поки поруч не влазять підпис (420) і панель — панель займає місце підпису. */
+@media screen and (max-width: 1280px) {
+  .stripPanel {
+    left: 0;
+    right: auto;
+    width: 380px;
+  }
+  .captionHidden {
+    visibility: hidden;
+  }
+}
+
+/* Вузький екран: панель кроку — під посиланням «назад», де над моделлю є вільне місце;
+   низ зайнятий підписом і тулбаром. */
+@media screen and (max-width: 768px) {
+  .stripPanel {
+    top: 72px;
+    bottom: auto;
+    left: 0;
+    right: 72px;
+    width: auto;
+    max-width: 460px;
+  }
+  .captionHidden {
+    visibility: visible;
+  }
+}
+
+/* Телефон: панель фіксованої висоти, а в'ювер починається під нею — модель сама
+   вписується у вільну частину екрана, і на низьких телефонах теж. Підпис ховаємо,
+   щоб звільнити низ. */
+@media screen and (max-width: 600px) {
+  .stripPanel {
+    top: 60px;
+    right: 0;
+    max-width: none;
+    height: 248px;
+  }
+  .viewerStrip {
+    top: 320px;
+    bottom: 0;
+    height: auto;
+  }
+  .captionHidden {
+    display: none;
   }
 }

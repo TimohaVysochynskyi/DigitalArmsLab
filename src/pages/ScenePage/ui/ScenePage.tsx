@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import { useWeaponDetail } from "@/features/arsenal";
+import { useFieldStripSteps, useWeaponDetail } from "@/features/arsenal";
 import Loader from "@/shared/Loader";
 import { hideAppLoader } from "@/shared/lib/appLoader";
 import { WEAPON_STATE_KEY } from "@/shared/lib";
@@ -10,6 +10,8 @@ import WeaponViewer from "./WeaponViewer";
 import SceneToolbar from "./SceneToolbar";
 import WeaponCaption from "./WeaponCaption";
 import WeaponInfoDrawer from "./WeaponInfoDrawer";
+import FieldStripPanel from "./FieldStripPanel";
+import { fieldStripTime } from "./fieldStripTime";
 import { useSceneControls } from "./useSceneControls";
 
 import css from "./ScenePage.module.css";
@@ -17,7 +19,9 @@ import css from "./ScenePage.module.css";
 const ScenePage = () => {
   const { weaponId } = useParams();
   const { data: weapon, isLoading, error } = useWeaponDetail(weaponId);
+  const { data: stripSteps } = useFieldStripSteps(weaponId);
   const controls = useSceneControls(weaponId);
+  const stripStep = stripSteps ? controls.stripStep : null;
 
   // Сторінка має власний Loader у в'ювері → стартовий лоадер ховаємо на монтуванні.
   useEffect(() => {
@@ -53,17 +57,29 @@ const ScenePage = () => {
           <>
             <WeaponViewer
               key={weapon.id}
-              className={css.viewer}
+              className={`${css.viewer} ${stripStep !== null ? css.viewerStrip : ""}`}
               modelUrl={weapon.modelUrl}
               isDisassembled={controls.isDisassembled}
+              fieldStripTime={
+                stripSteps && stripStep !== null
+                  ? fieldStripTime(stripSteps, stripStep)
+                  : null
+              }
               autoRotate={controls.isAutoRotating}
               resetSignal={controls.resetSignal}
+              focusOrbit={
+                (stripStep !== null && stripSteps?.[stripStep]?.view) || null
+              }
               onAssemblyAvailable={controls.setHasAssembly}
+              onFieldStripAvailable={controls.setHasFieldStrip}
               onUserInteract={controls.stopAutoRotate}
             />
 
             <div className={css.infoWrapper}>
-              <WeaponCaption className={css.caption} weapon={weapon} />
+              <WeaponCaption
+                className={`${css.caption} ${stripStep !== null ? css.captionHidden : ""}`}
+                weapon={weapon}
+              />
 
               <SceneToolbar
                 className={css.toolbar}
@@ -74,8 +90,20 @@ const ScenePage = () => {
                 hasAssembly={controls.hasAssembly}
                 isDisassembled={controls.isDisassembled}
                 onToggleAssembly={controls.toggleAssembly}
+                hasFieldStrip={Boolean(stripSteps) && controls.hasFieldStrip}
+                isFieldStrip={stripStep !== null}
+                onToggleFieldStrip={controls.toggleFieldStrip}
               />
             </div>
+
+            {stripSteps && stripStep !== null && (
+              <FieldStripPanel
+                className={css.stripPanel}
+                steps={stripSteps}
+                stepIndex={stripStep}
+                onStepChange={controls.setStripStep}
+              />
+            )}
             <WeaponInfoDrawer
               className={css.drawer}
               weapon={weapon}

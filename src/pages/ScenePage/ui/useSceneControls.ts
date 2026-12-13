@@ -1,6 +1,6 @@
-/* Стан керування сценою: дравер, розбирання, автообертання та сигнал скидання виду.
-   Кнопка виду: перший клік — плавне повернення в дефолт + повільне обертання,
-   повторний — зупинка; будь-яке ручне обертання теж зупиняє. */
+/* Стан керування сценою: дравер, розбирання, покроковий режим, автообертання та сигнал
+   скидання виду. Кнопка виду: перший клік — плавне повернення в дефолт + повільне
+   обертання, повторний — зупинка; будь-яке ручне обертання теж зупиняє. */
 
 import { useCallback, useState } from "react";
 
@@ -9,6 +9,9 @@ export const useSceneControls = (weaponId: string | undefined) => {
   const [isDisassembled, setIsDisassembled] = useState(false);
   const [isAutoRotating, setIsAutoRotating] = useState(false);
   const [hasAssembly, setHasAssembly] = useState(false);
+  const [hasFieldStrip, setHasFieldStrip] = useState(false);
+  /** Індекс поточного кроку покрокового режиму; null — режим вимкнено. */
+  const [stripStep, setStripStep] = useState<number | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
   const [shownWeaponId, setShownWeaponId] = useState(weaponId);
 
@@ -19,6 +22,8 @@ export const useSceneControls = (weaponId: string | undefined) => {
     setIsDisassembled(false);
     setIsAutoRotating(false);
     setHasAssembly(false);
+    setHasFieldStrip(false);
+    setStripStep(null);
   }
 
   const toggleInfo = useCallback(() => setIsInfoOpen((prev) => !prev), []);
@@ -28,6 +33,12 @@ export const useSceneControls = (weaponId: string | undefined) => {
     [],
   );
   const stopAutoRotate = useCallback(() => setIsAutoRotating(false), []);
+
+  // Режим кроків завжди закінчується зібраною моделлю, тож тогл розбирання скидаємо.
+  const toggleFieldStrip = useCallback(() => {
+    setIsDisassembled(false);
+    setStripStep((prev) => (prev === null ? 0 : null));
+  }, []);
 
   const resetView = useCallback(() => {
     if (isAutoRotating) {
@@ -47,6 +58,11 @@ export const useSceneControls = (weaponId: string | undefined) => {
     toggleAssembly,
     hasAssembly,
     setHasAssembly,
+    hasFieldStrip,
+    setHasFieldStrip,
+    stripStep,
+    setStripStep,
+    toggleFieldStrip,
     isAutoRotating,
     resetView,
     stopAutoRotate,

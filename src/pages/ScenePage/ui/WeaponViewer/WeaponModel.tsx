@@ -3,13 +3,25 @@
 
 /* Модель однієї одиниці: нормалізується до MODEL_RADIUS і центрується в початку координат,
    тож камера кадрує будь-який glb однаково. Тогл розбирання програє кліп один раз і
-   лишає модель у кінцевій позі. */
+   лишає модель у кінцевій позі. Поки активний покроковий режим, тогл не діє. */
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { useAnimations } from "@react-three/drei";
 import { Box3, Group, LoopOnce, Sphere, Vector3 } from "three";
 import { useGltfModel, useTunedMaterials } from "@/shared/Scene3D";
-import { ASSEMBLY_CLIPS, DEFAULT_ORBIT, MODEL_RADIUS } from "./viewer.config";
+import {
+  ASSEMBLY_CLIPS,
+  DEFAULT_ORBIT,
+  FIELD_STRIP_CLIPS,
+  MODEL_RADIUS,
+} from "./viewer.config";
+import { useFieldStripPlayback } from "./useFieldStripPlayback";
 import {
   orbitDirection,
   projectVertices,
@@ -25,7 +37,10 @@ const FADE = 0.2;
 type WeaponModelProps = {
   url: string;
   isDisassembled: boolean;
+  /** Ціль кліпу `field_strip` у секундах; null — покроковий режим вимкнено. */
+  fieldStripTime: number | null;
   onAssemblyAvailable: (isAvailable: boolean) => void;
+  onFieldStripAvailable: (isAvailable: boolean) => void;
   /** Обмір зібраної моделі у стартовому ракурсі — за ним камера кадрує сцену. */
   onMeasure: (projection: ModelProjection) => void;
 };
@@ -36,13 +51,17 @@ const findClip = (names: string[], variants: string[]) =>
 const WeaponModel = ({
   url,
   isDisassembled,
+  fieldStripTime,
   onAssemblyAvailable,
+  onFieldStripAvailable,
   onMeasure,
 }: WeaponModelProps) => {
   const root = useRef<Group>(null);
   const { scene, animations } = useGltfModel(url);
   const { actions } = useAnimations(animations, root);
-  const isFirstPose = useRef(true);
+  /** Поза, у якій тогл розбирання лишив модель. */
+  const appliedDisassembled = useRef(false);
+  const isFieldStrip = fieldStripTime !== null;
 
   const fit = useMemo(() => {
     const sphere = new Box3()
@@ -61,6 +80,7 @@ const WeaponModel = ({
     return {
       disassemble: findClip(names, ASSEMBLY_CLIPS.disassemble),
       assemble: findClip(names, ASSEMBLY_CLIPS.assemble),
+      fieldStrip: findClip(names, FIELD_STRIP_CLIPS),
     };
   }, [animations]);
 
@@ -68,7 +88,8 @@ const WeaponModel = ({
 
   useEffect(() => {
     onAssemblyAvailable(Boolean(clips.disassemble));
-  }, [clips, onAssemblyAvailable]);
+    onFieldStripAvailable(Boolean(clips.fieldStrip));
+  }, [clips, onAssemblyAvailable, onFieldStripAvailable]);
 
   // Міряємо у зібраній позі, до старту будь-якого кліпу.
   useLayoutEffect(() => {
@@ -83,11 +104,29 @@ const WeaponModel = ({
     );
   }, [scene, fit, onMeasure]);
 
-  useEffect(() => {
-    if (isFirstPose.current) {
-      isFirstPose.current = false;
-      return;
+  // Розібрану тоглом модель режим кроків підхоплює з кінця кліпу (там та сама поза).
+  const startFieldStrip = useCallback(() => {
+    for (const key in actions) {
+      if (key !== clips.fieldStrip) actions[key]?.fadeOut(FADE);
     }
+
+    const wasDisassembled = appliedDisassembled.current;
+    appliedDisassembled.current = false;
+    const action = clips.fieldStrip ? actions[clips.fieldStrip] : null;
+
+    return wasDisassembled && action ? action.getClip().duration : 0;
+  }, [actions, clips]);
+
+  const releaseFieldStrip = useFieldStripPlayback(
+    (clips.fieldStrip && actions[clips.fieldStrip]) || null,
+    fieldStripTime,
+    startFieldStrip,
+    FADE,
+  );
+
+  useEffect(() => {
+    if (isFieldStrip || isDisassembled === appliedDisassembled.current) return;
+    appliedDisassembled.current = isDisassembled;
 
     // Немає окремого кліпу збирання — програємо розбирання у зворотному напрямку.
     const name = isDisassembled
@@ -96,6 +135,7 @@ const WeaponModel = ({
     const action = name ? actions[name] : null;
     if (!action) return;
 
+    releaseFieldStrip();
     for (const key in actions) {
       if (key !== name) actions[key]?.fadeOut(FADE);
     }
@@ -109,7 +149,7 @@ const WeaponModel = ({
     action.timeScale = isReversed ? -1 : 1;
     action.time = isReversed ? duration : 0;
     action.fadeIn(FADE).play();
-  }, [isDisassembled, actions, clips]);
+  }, [isDisassembled, isFieldStrip, actions, clips, releaseFieldStrip]);
 
   return (
     <group ref={root} scale={fit.scale}>

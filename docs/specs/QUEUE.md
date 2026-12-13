@@ -23,7 +23,7 @@
 | [005](SPEC-005-field-strip-mode.md) | Покроковий режим на ScenePage: 8 кроків, Далі/Назад, пояснення | P1 | 004 | `pages/ScenePage/**` (крім drawer), `features/arsenal/model/*` | — | на рев'ю | [PR #9](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/9) — тексти кроків звіряє команда |
 | 006 | Фікси за результатами тесту команди на телефонах | P1 | звіт команди | визначиться | — | чернетка | |
 | [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | злито | [PR #5](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/5) |
-| [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | на рев'ю | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
+| [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | злито | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
@@ -44,7 +44,7 @@
 - Рік у картках означає різне (ПМ 1949 — розробка, Beretta 1975 — виробництво, АКМ 1959 — прийняття на озброєння). Потрібне одне правило — команда (контент). — PR #2
 - `src/features/arsenal/index.ts` не експортує `WeaponId` — низька — PR #2
 - `useArsenalSlider.ts:167` — якщо список зброї заміниться коротшим, захист від дрейфу може зсунути стартовий індекс у тому самому рендері. З mock недосяжно — низька — PR #3
-- `src/App.tsx` — немає маршруту `*`: хибна адреса показує порожню сторінку з шапкою замість 404. — незначно — PR #1
+- ~~`src/App.tsx` — немає маршруту `*`~~ — вирішено SPEC-008 (PR #8)
 - Після SPA-rewrite відсутній файл повертає `index.html` з кодом 200: завантажувач моделі падає з помилкою розбору замість «не знайдено». — незначно — PR #1
 - `og.jpg` (PR #4): кадр Hero майже чорний — прев'ю в месенджерах без назви й зброї. Варіант: рендер АКМ або напис поверх кадру — рішення власника. — PR #4
 - `MobileMenu.tsx`: у бургер-меню досі соцмережі з `href="#"` — середня (видно з телефона) — PR #6

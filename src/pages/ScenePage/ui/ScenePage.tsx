@@ -73,7 +73,10 @@ const ScenePage = () => {
             />
 
             <div className={css.infoWrapper}>
-              <WeaponCaption className={css.caption} weapon={weapon} />
+              <WeaponCaption
+                className={`${css.caption} ${stripStep !== null ? css.captionHidden : ""}`}
+                weapon={weapon}
+              />
 
               <SceneToolbar
                 className={css.toolbar}

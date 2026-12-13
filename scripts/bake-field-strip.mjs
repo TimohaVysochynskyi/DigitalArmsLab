@@ -1,15 +1,6 @@
-/* Запікає в models-src/akm.glb кліп field_strip — покрокове неповне розбирання АКМ.
-
-   Розбирання в моделі — один морф-таргет "Key 1" (вага 1 = зібраний, 0 = розібраний).
-   Його дельти розкладаються на 7 жорстких груп (деталей). Скрипт додає по таргету на групу
-   з тими самими дельтами + окремий таргет затвора, що спершу їде разом із рамою.
-   Нові таргети в зібраному стані мають вагу 1, тож base + Σ = base + Key 1; крок k опускає
-   ваги своєї деталі 1 → 0. Старі кліпи отримують нулі на нових таргетах і не змінюються.
-
-   Порядок — §4.4.2 посібника «Вогнева підготовка працівника Національної поліції України»
-   (ЛьвДУВС, 2018, с. 60). Пенала в моделі немає, тому кроків 7.
-
-   Запуск: node scripts/bake-field-strip.mjs, далі npm run models. Повторний запуск нічого не міняє. */
+/* Запікає в models-src/akm.glb кліп field_strip (7 кроків × 1 с): Key 1 (1 = зібраний) ділиться
+   на таргети деталей, крок k опускає ваги своєї деталі 1 → 0. Порядок — ЛьвДУВС, «Вогнева
+   підготовка…», 2018, §4.4.2, с. 60 (без пенала). Далі npm run models; повторний запуск — no-op. */
 
 import { NodeIO } from "@gltf-transform/core";
 import { fileURLToPath } from "node:url";
@@ -184,7 +175,8 @@ primitives.forEach((prim, pi) => {
 
 const oldCount = 1;
 const newCount = oldCount + TARGETS.length;
-mesh.setWeights([...mesh.getWeights(), ...TARGETS.map(() => 0)]);
+const weights0 = mesh.getWeights();
+mesh.setWeights([...(weights0.length ? weights0 : [1]), ...TARGETS.map(() => 0)]);
 const extras = mesh.getExtras();
 if (Array.isArray(extras.targetNames)) {
   mesh.setExtras({ ...extras, targetNames: [...extras.targetNames, ...TARGETS] });
@@ -200,6 +192,10 @@ for (const animation of root.listAnimations()) {
     rewritten.add(output);
     const old = output.getArray();
     const tuples = old.length / oldCount;
+    const perKey = channel.getSampler().getInterpolation() === "CUBICSPLINE" ? 3 : 1;
+    if (tuples !== channel.getSampler().getInput().getCount() * perKey) {
+      fail(`семплер «${animation.getName()}»: ${old.length} значень на ${channel.getSampler().getInput().getCount()} ключів`);
+    }
     const next = new Float32Array(tuples * newCount);
     for (let t = 0; t < tuples; t++) next[t * newCount] = old[t];
     output.setArray(next);

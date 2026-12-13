@@ -25,7 +25,7 @@
 | [007](SPEC-007-info-drawer-styles.md) | Панель «?» видно й зручно читати | P0 | — | `WeaponInfoDrawer.module.css`, `.drawer` у `ScenePage.module.css` | — | злито | [PR #5](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/5) |
 | [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | злито | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
-| [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | в роботі | сесія `spec-010-mobile` |
+| [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | на рев'ю | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 
@@ -57,5 +57,5 @@
 - «Почати спочатку» ставить позу кроку 1, але не програє зняття магазина ще раз — дрібниця — PR #9
 - Ландшафт телефона (844×390): панель кроку налазить на посилання «назад» — дрібниця — PR #9
 - `aria-live` монтується разом із панеллю: «Крок 1 з 8» при вході скрінрідер може не озвучити — дрібниця — PR #9
-- ScenePage прокручується (документ 1260 при в'юпорті 900): `.page` має `height: 100vh` + падінги; було й до PR — дрібниця — PR #9
+- ScenePage прокручується (документ 1260 при в'юпорті 900): `.page` має `height: 100vh` + падінги; було й до PR — дрібниця — PR #9. Там же (`ScenePage.module.css:4`) `100vh` замість `lvh` всупереч правилу одиниць висоти — PR #10
 - Зона SPEC-005 не включала `features/arsenal/hooks` і `services`, але п. 1 їх вимагав — виконавець додав за патерном фічі; у наступних SPEC зону фічі писати цілком

@@ -11,10 +11,16 @@ export const MAX_FRAME_DELTA = 0.1;
 
 export const MAX_PIXEL_RATIO = 1.5;
 
+/** Запас на кросфейд картинка → 3D (0.4 с у CSS), якщо transitionend не прийде. */
+export const REVEAL_FALLBACK_MS = 1000;
+
 export const CAMERA_FOV = 24;
 
-/* Кадр — як на guide.webp: шолом майже під верхнім краєм, низ черевиків зрізано.
-   Частки — від зросту моделі. */
+/** Аспект guide.webp (801×1962): картинка — знімок цього ж кадру. Змінили кадр,
+    світло чи матеріали — перезняти картинку. */
+export const POSTER_ASPECT = 89 / 218;
+
+/* Шолом майже під верхнім краєм, низ черевиків зрізано. Частки — від зросту моделі. */
 export const FRAME_TOP_MARGIN = 0.02;
 export const FRAME_BOTTOM_CROP = 0.03;
 /** Із запасом під жести Talking: вони на ~13% ширші за позу Idle. */

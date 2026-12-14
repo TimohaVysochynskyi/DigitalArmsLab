@@ -6,9 +6,11 @@ import {
   FRAME_BOTTOM_CROP,
   FRAME_SIDE_MARGIN,
   FRAME_TOP_MARGIN,
+  POSTER_ASPECT,
 } from "./guide.config";
 
-/** Ставить камеру спереду так, щоб фігура вписалась у кадр (contain), як картинка. */
+/** Кадр — постер аспекту guide.webp, вписаний у канвас як object-fit: contain:
+    модель і картинка займають ті самі пікселі за будь-якого розміру. */
 export const frameCamera = (
   camera: PerspectiveCamera,
   bounds: Box3,
@@ -22,14 +24,20 @@ export const frameCamera = (
 
   const tanHalf = Math.tan(MathUtils.degToRad(CAMERA_FOV / 2));
   const distance =
-    Math.max(frameHeight / 2 / tanHalf, frameWidth / 2 / (tanHalf * aspect)) +
+    Math.max(
+      frameHeight / 2 / tanHalf,
+      frameWidth / 2 / (tanHalf * POSTER_ASPECT),
+    ) +
     (bounds.max.z - bounds.min.z) / 2;
 
   const centerX = (bounds.min.x + bounds.max.x) / 2;
   const centerY = (top + bottom) / 2;
   const centerZ = (bounds.min.z + bounds.max.z) / 2;
 
-  camera.fov = CAMERA_FOV;
+  // Канвас вужчий за постер — постер на всю ширину, кадр розширюється по вертикалі.
+  const posterScale = Math.max(1, POSTER_ASPECT / aspect);
+
+  camera.fov = MathUtils.radToDeg(2 * Math.atan(tanHalf * posterScale));
   camera.aspect = aspect;
   camera.position.set(
     centerX,

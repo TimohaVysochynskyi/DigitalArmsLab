@@ -14,7 +14,10 @@
    Про шорсткість. У наших моделях `roughnessFactor` = 1, а справжня шорсткість лежить у
    текстурі, тож ПРОСТО ЗАДАТИ мінімум неможливо — і колишній `minRoughness` тут нічого не
    робив. За специфікацією glTF шорсткість = factor × канал текстури, тому єдиний робочий
-   спосіб зробити поверхню матовішою — підняти сам множник (`roughnessBoost`). */
+   спосіб зробити поверхню матовішою — підняти сам множник (`roughnessBoost`).
+
+   Ідемпотентно: сцена приходить із кешу useGLTF, тож множники рахуються від оригіналів,
+   збережених у `material.userData` при першому виклику, а не від уже налаштованих значень. */
 
 import type { Object3D, Texture } from "three";
 import { Mesh, MeshStandardMaterial } from "three";
@@ -38,6 +41,23 @@ const TEXTURE_SLOTS = [
   "emissiveMap",
 ] as const;
 
+const ORIGINALS_KEY = "tuneMaterialsOriginals";
+
+type Originals = { roughness?: number; normalScale?: [number, number] };
+
+const originalsOf = (material: MeshStandardMaterial): Originals => {
+  const saved = material.userData[ORIGINALS_KEY] as Originals | undefined;
+  if (saved) return saved;
+
+  const originals: Originals = {};
+  if ("roughness" in material) originals.roughness = material.roughness;
+  if (material.normalScale)
+    originals.normalScale = [material.normalScale.x, material.normalScale.y];
+
+  material.userData[ORIGINALS_KEY] = originals;
+  return originals;
+};
+
 export const tuneMaterials = (
   root: Object3D,
   {
@@ -47,6 +67,8 @@ export const tuneMaterials = (
     roughnessBoost = 1,
   }: Options = {},
 ) => {
+  // Скільки разів матеріал трапляється в мешах: так само множились і до ідемпотентності.
+  const uses = new Map<MeshStandardMaterial, number>();
   root.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh) return;
@@ -57,23 +79,34 @@ export const tuneMaterials = (
 
     for (const material of materials) {
       const std = material as MeshStandardMaterial;
-
-      if ("envMapIntensity" in std) std.envMapIntensity = envMapIntensity;
-      if ("roughness" in std) std.roughness *= roughnessBoost;
-      if (std.normalScale) std.normalScale.multiplyScalar(normalScale);
-
-      if (anisotropy) {
-        for (const slot of TEXTURE_SLOTS) {
-          const texture = std[slot] as Texture | null | undefined;
-          // Значення вище за максимум GPU three мовчки проігнорує, тож обмежуємо самі.
-          if (texture && texture.anisotropy < anisotropy) {
-            texture.anisotropy = anisotropy;
-            texture.needsUpdate = true;
-          }
-        }
-      }
-
-      std.needsUpdate = true;
+      uses.set(std, (uses.get(std) ?? 0) + 1);
     }
   });
+
+  for (const [std, count] of uses) {
+    const originals = originalsOf(std);
+
+    if ("envMapIntensity" in std) std.envMapIntensity = envMapIntensity;
+    if (originals.roughness !== undefined) {
+      std.roughness = originals.roughness;
+      for (let i = 0; i < count; i++) std.roughness *= roughnessBoost;
+    }
+    if (std.normalScale && originals.normalScale) {
+      std.normalScale.fromArray(originals.normalScale);
+      for (let i = 0; i < count; i++) std.normalScale.multiplyScalar(normalScale);
+    }
+
+    if (anisotropy) {
+      for (const slot of TEXTURE_SLOTS) {
+        const texture = std[slot] as Texture | null | undefined;
+        // Значення вище за максимум GPU three мовчки проігнорує, тож обмежуємо самі.
+        if (texture && texture.anisotropy < anisotropy) {
+          texture.anisotropy = anisotropy;
+          texture.needsUpdate = true;
+        }
+      }
+    }
+
+    std.needsUpdate = true;
+  }
 };

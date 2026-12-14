@@ -31,7 +31,7 @@
 | [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | злито | [PR #14](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/14) |
 | [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | злито | [PR #13](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/13) |
 | [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | злито | [PR #15](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/15) |
-| [016](SPEC-016-tune-materials-idempotent.md) | `tuneMaterials` ідемпотентний: рельєф АКМ не тане від повторних заходів | P1 | — | `shared/Scene3D/tuneMaterials.ts`, `useTunedMaterials.ts` | — | в роботі | сесія `spec-016-materials` |
+| [016](SPEC-016-tune-materials-idempotent.md) | `tuneMaterials` ідемпотентний: рельєф АКМ не тане від повторних заходів | P1 | — | `shared/Scene3D/tuneMaterials.ts`, `useTunedMaterials.ts` | — | на рев'ю | [PR #16](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/16) |
 | [017](SPEC-017-guide-poster.md) | Заглушка гіда = перший кадр 3D (світло, масштаб, `Idle` t=0), підміни не видно | P1 | 015 | `assets/images/guide.webp`, `GuideSection/GuideFigure/**` | — | в роботі | сесія `spec-017-poster` |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
@@ -82,3 +82,7 @@
 - `GuideSection.tsx` — поки `weapon === null`, під описом ні плеєра, ні напису — низька — PR #15
 - Ліцензія моделі солдата невідома (анімації Mixamo — безкоштовні) — з'ясувати до монетизації разом з іншими — PR #15
 - Заглушка гіда `guide.webp` — старий рендер з іншим світлом/масштабом/позою, підміна на 3D помітна (власник, 14.12) → SPEC-017
+- **`WeaponModel.tsx:69` — на повторних входах на `/lab/akm` модель менша й правіше: `Box3.setFromObject(scene)` рахує габарит закешованої сцени разом із масштабом від попереднього монтування (≈0.094). Видно на демо — важлива** — PR #16
+- До SPEC-016 dev (StrictMode) подвоював множники матеріалів: якщо `MATERIALS` підбирали в dev, вони підібрані під подвоєні значення — низька — PR #16
+- Спільні матеріали (АКМ: 12 мешів на 6 матеріалів) старий код множив стільки разів, скільки мешів їх ділять (до 3); SPEC-016 цю кратність зберіг, щоб вигляд не змінився. Прибирати — рішення власника після демо — низька — PR #16
+- `guide.config.ts` — коментар «tuneMaterials множить на місці» стане неправдою після SPEC-016 — низька — PR #16

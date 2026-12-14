@@ -1,4 +1,12 @@
-import { Spherical, Vector3, type Mesh, type Object3D } from "three";
+import {
+  Box3,
+  Matrix4,
+  Sphere,
+  Spherical,
+  Vector3,
+  type Mesh,
+  type Object3D,
+} from "three";
 
 /* Габаритна коробка для тонкої моделі (як автомат) бреше: її кутки — порожнеча, і
    кадрування по них лишає великі поля. Тому міряємо реальні вершини: для кожної
@@ -24,6 +32,44 @@ const viewBasis = (direction: Vector3) => {
   const up = new Vector3().crossVectors(forward, right).normalize();
 
   return { right, up, forward };
+};
+
+type Bounded = Object3D & {
+  geometry?: Mesh["geometry"];
+  boundingBox?: Box3 | null;
+  computeBoundingBox?: () => void;
+};
+
+/* Габарит у системі координат самого кореня, без його трансформації й батьків: сцена з
+   кешу useGLTF несе position від попереднього монтування. Арифметика — як у
+   Box3.expandByObject, тож для свіжої сцени результат той самий. */
+export const localBoundingSphere = (root: Object3D) => {
+  const box = new Box3();
+  const part = new Box3();
+
+  const expand = (object: Bounded, matrix: Matrix4) => {
+    if (object.geometry) {
+      if (object.boundingBox !== undefined) {
+        if (object.boundingBox === null) object.computeBoundingBox?.();
+        part.copy(object.boundingBox!);
+      } else {
+        if (object.geometry.boundingBox === null) {
+          object.geometry.computeBoundingBox();
+        }
+        part.copy(object.geometry.boundingBox!);
+      }
+      box.union(part.applyMatrix4(matrix));
+    }
+
+    for (const child of object.children) {
+      if (child.matrixAutoUpdate) child.updateMatrix();
+      expand(child, new Matrix4().multiplyMatrices(matrix, child.matrix));
+    }
+  };
+
+  expand(root, new Matrix4());
+
+  return box.getBoundingSphere(new Sphere());
 };
 
 export const projectVertices = (

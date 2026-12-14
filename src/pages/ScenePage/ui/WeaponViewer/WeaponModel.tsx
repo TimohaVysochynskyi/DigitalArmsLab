@@ -13,7 +13,7 @@ import {
   useRef,
 } from "react";
 import { useAnimations } from "@react-three/drei";
-import { Box3, Group, LoopOnce, Sphere, Vector3 } from "three";
+import { Group, LoopOnce, Vector3 } from "three";
 import { useGltfModel, useTunedMaterials } from "@/shared/Scene3D";
 import {
   ASSEMBLY_CLIPS,
@@ -23,6 +23,7 @@ import {
 } from "./viewer.config";
 import { useFieldStripPlayback } from "./useFieldStripPlayback";
 import {
+  localBoundingSphere,
   orbitDirection,
   projectVertices,
   type ModelProjection,
@@ -67,12 +68,10 @@ const WeaponModel = ({
   const isFieldStrip = fieldStripTime !== null;
 
   const fit = useMemo(() => {
-    const sphere = new Box3()
-      .setFromObject(scene)
-      .getBoundingSphere(new Sphere());
+    const sphere = localBoundingSphere(scene);
 
     return {
-      scale: MODEL_RADIUS / (sphere.radius || 1),
+      scale: MODEL_RADIUS / (sphere.radius > 0 ? sphere.radius : 1),
       offset: sphere.center.clone().multiplyScalar(-1) as Vector3,
     };
   }, [scene]);

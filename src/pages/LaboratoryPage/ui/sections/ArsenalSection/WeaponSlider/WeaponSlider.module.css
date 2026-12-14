@@ -55,7 +55,6 @@
     background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease,
-    transform 0.15s ease,
     color 0.2s ease;
 }
 /* Ціль дотику ≥44 px навіть там, де сама кнопка менша (≤600). */
@@ -67,6 +66,7 @@
 .arrow {
   width: 9px;
   aspect-ratio: 9/13;
+  transition: transform 0.15s ease;
 }
 .arrowButton:focus-visible {
   outline: 2px solid var(--accent-extralight-color);
@@ -85,7 +85,10 @@
   background-color: var(--accent-medium-color);
   box-shadow: none;
   color: var(--white-color);
-  transform: scale(0.92);
+}
+/* Стискається лише іконка: масштаб кнопки зменшив би й ціль дотику. */
+.arrowButton:active .arrow {
+  transform: scale(0.8);
 }
 .arrowButton:disabled {
   border-color: var(--secondary-dark-color);
@@ -244,12 +247,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arrowButton,
+  .arrow,
   .slide,
   .slide::after,
   .weaponImage {
     transition: none;
   }
-  .arrowButton:active {
+  .arrowButton:active .arrow {
     transform: none;
   }
 }

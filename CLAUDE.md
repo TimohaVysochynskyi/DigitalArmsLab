@@ -143,7 +143,7 @@
 
 - Панель «?» (`WeaponInfoDrawer`): fixed справа під хедером, ≤600 — на всю ширину, висота інсетами, внутрішній скрол. `top: 60px` дублює висоту хедера (`Header.module.css .headerWrapper`) — міняти разом.
 - Форма ContactSection — фіча `features/feedback` (Web3Forms). Ключ у `VITE_WEB3FORMS_KEY`: Vercel (Production + Preview) і локально `.env.local`; без ключа форма пише «Форму ще не налаштовано». `yup` тут вантажиться ліниво (`loadFeedbackValidationSchema()`), щоб не роздувати перший чанк HomePage (29 → 69 КБ) — для форм на HomePage так і робити. Соцмережі (і тут, і в бургер-меню) прибрано до появи реальних акаунтів.
-- OG: `public/og.jpg` (кадр 6.5 с із `hero-bg.mp4`) + OG/Twitter-теги з абсолютними URL прода в `<head>`.
+- OG: `public/og.jpg` (SPEC-011) — кадр 6.5 с із `hero-bg.mp4` + АКМ у кінці `diassemble` (поза `TUNE.cta`, світло `showcase` + фронтальне CTA) + слоган Hero і «▲ DigitalArmsLab», усе в центральному квадраті 630×630 (месенджери обрізають до квадрата). Перезбирання — тимчасова R3F-сторінка + `ffmpeg`, кроки в PR #11; PNG з ffmpeg має gAMA-чанк, і браузер малює його темнішим — чанк прибирати. OG/Twitter-теги — абсолютні URL прода в `<head>`. Preview Vercel закритий авторизацією: месенджери й агенти його не бачать.
 
 Хостинг: SPA-rewrite у `vercel.json` (усі шляхи → `/index.html`, реальні файли з `dist/` мають пріоритет). Наслідок: відсутній файл ресурсу віддається як `index.html` з кодом 200 — при налагодженні дивитись Content-Type, а не статус.
 

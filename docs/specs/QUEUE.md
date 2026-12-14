@@ -26,7 +26,7 @@
 | [008](SPEC-008-not-found-page.md) | Сторінка «не знайдено» для хибних адрес | P2 | — | `App.tsx`, `pages/NotFoundPage/**` | — | злито | [PR #8](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/8) |
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 | [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | злито | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
-| [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | на рев'ю | [PR #11](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/11) — модель ~50% ширини: у SPEC «60–70%» суперечило квадрату 630×630, пріоритет квадрата |
+| [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | злито | [PR #11](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/11) — модель ~50% ширини: у SPEC «60–70%» суперечило квадрату 630×630, пріоритет квадрата |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 
@@ -42,7 +42,7 @@
 ## 3. Знахідки
 Сюди планувальник переносить «Нові знахідки» з PR. Формат: файл:рядок — сценарій — важливість — з якого PR.
 
-- `src/pages/ScenePage/ui/WeaponInfoDrawer` — відкрита панель «?» стоїть за лівим краєм екрана: CSS — заготовка (так і на `main`). Довідку на сайті не видно взагалі. **Важливо до 15.12.** Верстка — зона власника. — PR #2
+- ~~`src/pages/ScenePage/ui/WeaponInfoDrawer` — відкрита панель «?» стоїть за лівим краєм екрана~~ — вирішено SPEC-007 (PR #5): CSS — заготовка (так і на `main`). Довідку на сайті не видно взагалі. **Важливо до 15.12.** Верстка — зона власника. — PR #2
 - Рік у картках означає різне (ПМ 1949 — розробка, Beretta 1975 — виробництво, АКМ 1959 — прийняття на озброєння). Потрібне одне правило — команда (контент). — PR #2
 - `src/features/arsenal/index.ts` не експортує `WeaponId` — низька — PR #2
 - `useArsenalSlider.ts:167` — якщо список зброї заміниться коротшим, захист від дрейфу може зсунути стартовий індекс у тому самому рендері. З mock недосяжно — низька — PR #3

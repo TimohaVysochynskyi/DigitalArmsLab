@@ -90,7 +90,7 @@ const CTASection = ({ choreoRef }: CTASectionProps) => {
             className={css.akmSlot}
             aria-hidden="true"
           />
-          <CTAButton>дізнатись більше</CTAButton>
+          <CTAButton to="/lab/akm">дізнатись більше</CTAButton>
         </div>
       </section>
     </>

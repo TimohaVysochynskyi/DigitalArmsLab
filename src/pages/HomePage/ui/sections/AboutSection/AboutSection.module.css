@@ -69,6 +69,9 @@
   stroke: var(--secondary-dark-color);
 }
 .button {
+  display: inline-flex;
+  align-items: center;
+  align-items: safe center;
   padding: 8px 20px;
   height: 48px;
   background-color: var(--accent-dark-color);
@@ -79,6 +82,8 @@
   font-size: 18px;
   line-height: 120%;
   color: var(--accent-light-color);
+  text-decoration: none;
+  text-align: center;
 
   cursor: pointer;
   transition: 0.3s;

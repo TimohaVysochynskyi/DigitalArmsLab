@@ -26,7 +26,7 @@ const HeroSection = () => {
           </div>
 
           <div className={css.bottomWrapper}>
-            <CTAButton className={css.button}>розпочати</CTAButton>
+            <CTAButton className={css.button} to="/lab">розпочати</CTAButton>
             <p className={css.subtitleMobile}>
               Поринь у світ сучасних та історичних зразків озброєння.
             </p>

@@ -85,7 +85,7 @@
 .titleMain {
   font-family: "NotoSansMono-Black";
   font-weight: 900;
-  color: var(--secondary-light-color);
+  color: var(--white-color);
   font-size: 13cqw;
   text-align: center;
   line-height: 120%;
@@ -95,7 +95,7 @@
   font-size: 56px;
   font-family: "NotoSansMono-SemiBold";
   font-weight: 600;
-  color: var(--secondary-color);
+  color: var(--secondary-light-color);
   text-align: right;
   line-height: 120%;
   padding: 0 20px;

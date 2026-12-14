@@ -9,6 +9,10 @@
   stroke: var(--secondary-color);
 }
 .button {
+  display: inline-flex;
+  align-items: center;
+  align-items: safe center;
+  justify-content: center;
   padding: 8px 20px;
   height: 54px;
   width: 300px;
@@ -20,6 +24,8 @@
   font-size: 20px;
   line-height: 120%;
   color: var(--white-color);
+  text-decoration: none;
+  text-align: center;
 
   cursor: pointer;
   transition: 0.3s;

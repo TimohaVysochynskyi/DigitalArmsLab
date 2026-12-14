@@ -1,0 +1,29 @@
+export const GUIDE_MODEL_URL = "/models/soldier.ktx2.glb";
+
+export const IDLE_CLIP = "Idle";
+export const TALK_CLIP = "Talking";
+
+/** Тривалість кросфейду Idle ↔ Talking, с. */
+export const CROSSFADE = 0.4;
+
+/** Після паузи (вкладка схована, секція поза екраном) кліп не перескакує вперед. */
+export const MAX_FRAME_DELTA = 0.1;
+
+export const MAX_PIXEL_RATIO = 1.5;
+
+export const CAMERA_FOV = 24;
+
+/* Кадр — як на guide.webp: шолом майже під верхнім краєм, низ черевиків зрізано.
+   Частки — від зросту моделі. */
+export const FRAME_TOP_MARGIN = 0.02;
+export const FRAME_BOTTOM_CROP = 0.03;
+/** Із запасом під жести Talking: вони на ~13% ширші за позу Idle. */
+export const FRAME_SIDE_MARGIN = 0.12;
+
+/** Кожна N-та вершина: точний обхід скінованого меша (37 тис.) — ~20 мс на кадрі появи. */
+export const BOUNDS_VERTEX_STRIDE = 8;
+
+/** Камера трохи вище середини кадру — як на картинці, видно верх шолома. */
+export const CAMERA_ELEVATION = 0.12;
+
+export const MATERIALS = { envMapIntensity: 0.6, normalScale: 0.9 };

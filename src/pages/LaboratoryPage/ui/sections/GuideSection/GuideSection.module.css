@@ -27,6 +27,7 @@
     #141414 80.77%
   );
   position: absolute;
+  z-index: 1;
   bottom: 0;
   left: 24px;
 }
@@ -64,6 +65,13 @@
 .audioPlayer {
   margin-top: 20px;
 }
+.voicePending {
+  margin-top: 20px;
+  font-size: 18px;
+  font-family: "FixelDisplay-Regular";
+  line-height: 120%;
+  color: var(--secondary-color);
+}
 
 /**** RESPONSIVE ****/
 
@@ -98,7 +106,8 @@
     margin-top: auto;
     font-size: 18px;
   }
-  .audioPlayer {
+  .audioPlayer,
+  .voicePending {
     margin-top: 0;
   }
 }

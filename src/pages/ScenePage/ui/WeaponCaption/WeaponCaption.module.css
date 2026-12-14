@@ -33,7 +33,6 @@
 
 @media screen and (max-height: 500px) and (orientation: landscape) {
   .caption {
-    width: 100%;
     flex-direction: row;
     align-items: flex-end;
   }

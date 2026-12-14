@@ -30,7 +30,9 @@
 | [012](SPEC-012-scene-polish.md) | Сцена: без зайвого скролу, `lvh`, горизонталь телефона, «Почати спочатку» з нуля, `aria-live` | P1 | 005, 010 | `pages/ScenePage/**` (крім drawer) | — | злито | [PR #12](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/12) |
 | [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | злито | [PR #14](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/14) |
 | [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | злито | [PR #13](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/13) |
-| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | на рев'ю | [PR #15](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/15) |
+| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | злито | [PR #15](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/15) |
+| [016](SPEC-016-tune-materials-idempotent.md) | `tuneMaterials` ідемпотентний: рельєф АКМ не тане від повторних заходів | P1 | — | `shared/Scene3D/tuneMaterials.ts`, `useTunedMaterials.ts` | — | готово до роботи | |
+| [017](SPEC-017-guide-poster.md) | Заглушка гіда = перший кадр 3D (світло, масштаб, `Idle` t=0), підміни не видно | P1 | 015 | `assets/images/guide.webp`, `GuideSection/GuideFigure/**` | — | готово до роботи | |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 
@@ -73,9 +75,10 @@
 - `WeaponSlider.module.css` `.slide { outline: none }` — фокус клавіатури на активній картці не видно — низька — PR #13
 - Трек слайдера їде 0.45 с і при `prefers-reduced-motion` (rebase безкінечності чекає `transitionend`) — низька — PR #13
 - `AboutSection.module.css` — Safari < 17.6 не знає `safe`: текст кнопки гіда на ~1 px вище — косметика — PR #14
-- **`shared/Scene3D/tuneMaterials.ts:56` — `normalScale`/`roughness` множаться на місці на закешованій сцені: кожне повторне монтування (Лаб → `/lab/akm` → назад → знову) послаблює рельєф АКМ (0.9 → 0.81 → …) — середня** (зберігати оригінали в `userData`) — PR #15
+- **`shared/Scene3D/tuneMaterials.ts:56` — `normalScale`/`roughness` множаться на місці на закешованій сцені: кожне повторне монтування (Лаб → `/lab/akm` → назад → знову) послаблює рельєф АКМ (0.9 → 0.81 → …) — середня** (зберігати оригінали в `userData`) — PR #15 → SPEC-016
 - Поява 3D-гіда — довга задача 0.3–0.6 с при CPU×4; спробувати прогрів `initTexture`, як `SceneWarmup` — низька–середня — PR #15
 - `GuideScene.tsx` копіює `FrameloopGate` і `useSceneActivity` — винести в `shared` — низька — PR #15
 - `LaboratoryPage.tsx:15` — коментар «Немає важкого 3D» тепер неточний — низька — PR #15
 - `GuideSection.tsx` — поки `weapon === null`, під описом ні плеєра, ні напису — низька — PR #15
 - Ліцензія моделі солдата невідома (анімації Mixamo — безкоштовні) — з'ясувати до монетизації разом з іншими — PR #15
+- Заглушка гіда `guide.webp` — старий рендер з іншим світлом/масштабом/позою, підміна на 3D помітна (власник, 14.12) → SPEC-017

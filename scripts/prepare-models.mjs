@@ -64,6 +64,8 @@ const MODELS = [
   { source: "f1", target: "f1-2048.ktx2.glb", textureLimit: 2048 },
   { source: "m67", target: "m67-2048.ktx2.glb", textureLimit: 2048 },
   { source: "fpv", target: "fpv-2048.ktx2.glb", textureLimit: 2048 },
+
+  { source: "soldier", target: "soldier.ktx2.glb", textureLimit: 1024 },
 ];
 
 const mb = (path) => (statSync(path).size / 1048576).toFixed(2);

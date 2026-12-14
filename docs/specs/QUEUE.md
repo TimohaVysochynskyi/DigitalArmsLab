@@ -27,10 +27,10 @@
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 | [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | злито | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
 | [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | злито | [PR #11](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/11) — модель ~50% ширини: у SPEC «60–70%» суперечило квадрату 630×630, пріоритет квадрата |
-| [012](SPEC-012-scene-polish.md) | Сцена: без зайвого скролу, `lvh`, горизонталь телефона, «Почати спочатку» з нуля, `aria-live` | P1 | 005, 010 | `pages/ScenePage/**` (крім drawer) | — | готово до роботи | |
-| [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | готово до роботи | |
-| [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | готово до роботи | |
-| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | готово до роботи | |
+| [012](SPEC-012-scene-polish.md) | Сцена: без зайвого скролу, `lvh`, горизонталь телефона, «Почати спочатку» з нуля, `aria-live` | P1 | 005, 010 | `pages/ScenePage/**` (крім drawer) | — | в роботі | сесія `spec-012-scene` |
+| [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | в роботі | сесія `spec-013-home` |
+| [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | в роботі | сесія `spec-014-slider` |
+| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | в роботі | сесія `spec-015-guide-3d` |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 

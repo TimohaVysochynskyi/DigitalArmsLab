@@ -67,6 +67,8 @@ export const tuneMaterials = (
     roughnessBoost = 1,
   }: Options = {},
 ) => {
+  // Скільки разів матеріал трапляється в мешах: так само множились і до ідемпотентності.
+  const uses = new Map<MeshStandardMaterial, number>();
   root.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh) return;
@@ -77,28 +79,34 @@ export const tuneMaterials = (
 
     for (const material of materials) {
       const std = material as MeshStandardMaterial;
-      const originals = originalsOf(std);
-
-      if ("envMapIntensity" in std) std.envMapIntensity = envMapIntensity;
-      if (originals.roughness !== undefined)
-        std.roughness = originals.roughness * roughnessBoost;
-      if (std.normalScale && originals.normalScale) {
-        const [x, y] = originals.normalScale;
-        std.normalScale.set(x * normalScale, y * normalScale);
-      }
-
-      if (anisotropy) {
-        for (const slot of TEXTURE_SLOTS) {
-          const texture = std[slot] as Texture | null | undefined;
-          // Значення вище за максимум GPU three мовчки проігнорує, тож обмежуємо самі.
-          if (texture && texture.anisotropy < anisotropy) {
-            texture.anisotropy = anisotropy;
-            texture.needsUpdate = true;
-          }
-        }
-      }
-
-      std.needsUpdate = true;
+      uses.set(std, (uses.get(std) ?? 0) + 1);
     }
   });
+
+  for (const [std, count] of uses) {
+    const originals = originalsOf(std);
+
+    if ("envMapIntensity" in std) std.envMapIntensity = envMapIntensity;
+    if (originals.roughness !== undefined) {
+      std.roughness = originals.roughness;
+      for (let i = 0; i < count; i++) std.roughness *= roughnessBoost;
+    }
+    if (std.normalScale && originals.normalScale) {
+      std.normalScale.fromArray(originals.normalScale);
+      for (let i = 0; i < count; i++) std.normalScale.multiplyScalar(normalScale);
+    }
+
+    if (anisotropy) {
+      for (const slot of TEXTURE_SLOTS) {
+        const texture = std[slot] as Texture | null | undefined;
+        // Значення вище за максимум GPU three мовчки проігнорує, тож обмежуємо самі.
+        if (texture && texture.anisotropy < anisotropy) {
+          texture.anisotropy = anisotropy;
+          texture.needsUpdate = true;
+        }
+      }
+    }
+
+    std.needsUpdate = true;
+  }
 };

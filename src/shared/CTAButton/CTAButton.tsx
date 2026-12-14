@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import css from "./CTAButton.module.css";
 
-const CTAButton = ({
-  children,
-  className,
-}: {
+type CTAButtonProps = {
   children: ReactNode;
   className?: string;
-}) => {
+  to?: string;
+};
+
+const CTAButton = ({ children, className, to }: CTAButtonProps) => {
   return (
     <>
-      <div className={`${css.buttonWrapper} ${className}`}>
+      <div className={`${css.buttonWrapper} ${className ?? ""}`}>
         <svg
           className={css.buttonIcon}
           viewBox="0 0 17 98"
@@ -21,9 +22,15 @@ const CTAButton = ({
           <path d="M1 22.0526V97L16.8167 97" strokeWidth="2" />
         </svg>
 
-        <button type="button" className={css.button}>
-          {children}
-        </button>
+        {to ? (
+          <Link to={to} className={css.button}>
+            {children}
+          </Link>
+        ) : (
+          <button type="button" className={css.button}>
+            {children}
+          </button>
+        )}
 
         <svg
           className={css.buttonIcon}

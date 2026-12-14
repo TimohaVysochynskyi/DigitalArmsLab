@@ -92,7 +92,10 @@
 
 /**** RESPONSIVE ****/
 
-@media screen and (max-width: 600px) {
+/* Телефон (і вертикально, і горизонтально): висоту панелі задає сторінка, текст
+   кроку прокручується всередині, кнопки завжди видно. */
+@media screen and (max-width: 600px),
+  screen and (max-height: 500px) and (orientation: landscape) {
   .panel {
     gap: 12px;
     padding: 16px;

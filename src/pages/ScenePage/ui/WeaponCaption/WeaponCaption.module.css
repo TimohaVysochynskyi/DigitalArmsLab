@@ -30,3 +30,17 @@
     text-align: left;
   }
 }
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .caption {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .meta {
+    font-size: 16px;
+    text-align: right;
+  }
+}

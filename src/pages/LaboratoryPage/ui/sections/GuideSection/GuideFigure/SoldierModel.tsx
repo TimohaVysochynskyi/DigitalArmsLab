@@ -1,5 +1,6 @@
 /* Солдат-гід. Рух — лише запечені кліпи glb: Idle і Talking грають по колу разом,
-   а розмова керує їхніми вагами (кросфейд без стрибка пози). */
+   а розмова керує їхніми вагами (кросфейд без стрибка пози). До появи стоїть у
+   першій позі Idle — саме вона знята на guide.webp. */
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -31,11 +32,12 @@ type Rig = {
 };
 
 type SoldierModelProps = {
+  isPlaying: boolean;
   isTalking: boolean;
   onReady: () => void;
 };
 
-const SoldierModel = ({ isTalking, onReady }: SoldierModelProps) => {
+const SoldierModel = ({ isPlaying, isTalking, onReady }: SoldierModelProps) => {
   const { scene, animations } = useGltfModel(GUIDE_MODEL_URL);
   useTunedMaterials(scene, MATERIALS);
 
@@ -100,7 +102,7 @@ const SoldierModel = ({ isTalking, onReady }: SoldierModelProps) => {
   }, [gl, stage, camera, onReady]);
 
   useFrame((_, delta) => {
-    if (!rig.current) return;
+    if (!rig.current || !isPlaying) return;
 
     const { mixer, idle, talk } = rig.current;
     const step = Math.min(delta, MAX_FRAME_DELTA);

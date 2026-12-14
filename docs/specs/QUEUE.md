@@ -31,8 +31,8 @@
 | [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | злито | [PR #14](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/14) |
 | [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | злито | [PR #13](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/13) |
 | [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | злито | [PR #15](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/15) |
-| [016](SPEC-016-tune-materials-idempotent.md) | `tuneMaterials` ідемпотентний: рельєф АКМ не тане від повторних заходів | P1 | — | `shared/Scene3D/tuneMaterials.ts`, `useTunedMaterials.ts` | — | готово до роботи | |
-| [017](SPEC-017-guide-poster.md) | Заглушка гіда = перший кадр 3D (світло, масштаб, `Idle` t=0), підміни не видно | P1 | 015 | `assets/images/guide.webp`, `GuideSection/GuideFigure/**` | — | готово до роботи | |
+| [016](SPEC-016-tune-materials-idempotent.md) | `tuneMaterials` ідемпотентний: рельєф АКМ не тане від повторних заходів | P1 | — | `shared/Scene3D/tuneMaterials.ts`, `useTunedMaterials.ts` | — | в роботі | сесія `spec-016-materials` |
+| [017](SPEC-017-guide-poster.md) | Заглушка гіда = перший кадр 3D (світло, масштаб, `Idle` t=0), підміни не видно | P1 | 015 | `assets/images/guide.webp`, `GuideSection/GuideFigure/**` | — | в роботі | сесія `spec-017-poster` |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 

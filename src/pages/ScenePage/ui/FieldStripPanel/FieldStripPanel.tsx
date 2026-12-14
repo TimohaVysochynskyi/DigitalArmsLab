@@ -7,6 +7,8 @@ type FieldStripPanelProps = {
   steps: FieldStripStep[];
   stepIndex: number;
   onStepChange: (index: number) => void;
+  /** Повтор з нуля: модель збирається і знову показує крок 1. */
+  onRestart: () => void;
 };
 
 const FieldStripPanel = ({
@@ -14,6 +16,7 @@ const FieldStripPanel = ({
   steps,
   stepIndex,
   onStepChange,
+  onRestart,
 }: FieldStripPanelProps) => {
   const step = steps[stepIndex];
   const isFirst = stepIndex === 0;
@@ -24,7 +27,7 @@ const FieldStripPanel = ({
       className={`${css.panel} ${className}`}
       aria-label="Покрокове розбирання"
     >
-      <div className={css.body} aria-live="polite">
+      <div className={css.body}>
         <p className={css.counter}>
           Крок {stepIndex + 1} з {steps.length}
         </p>
@@ -53,7 +56,7 @@ const FieldStripPanel = ({
         <button
           type="button"
           className={css.button}
-          onClick={() => onStepChange(0)}
+          onClick={onRestart}
           disabled={isFirst}
         >
           Почати спочатку

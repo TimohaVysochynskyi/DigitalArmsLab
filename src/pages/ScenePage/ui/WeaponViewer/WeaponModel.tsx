@@ -39,6 +39,8 @@ type WeaponModelProps = {
   isDisassembled: boolean;
   /** Ціль кліпу `field_strip` у секундах; null — покроковий режим вимкнено. */
   fieldStripTime: number | null;
+  /** Зміна — повтор кроків: модель збирається і йде до цілі заново. */
+  fieldStripRestart: number;
   onAssemblyAvailable: (isAvailable: boolean) => void;
   onFieldStripAvailable: (isAvailable: boolean) => void;
   /** Обмір зібраної моделі у стартовому ракурсі — за ним камера кадрує сцену. */
@@ -52,6 +54,7 @@ const WeaponModel = ({
   url,
   isDisassembled,
   fieldStripTime,
+  fieldStripRestart,
   onAssemblyAvailable,
   onFieldStripAvailable,
   onMeasure,
@@ -120,6 +123,7 @@ const WeaponModel = ({
   const releaseFieldStrip = useFieldStripPlayback(
     (clips.fieldStrip && actions[clips.fieldStrip]) || null,
     fieldStripTime,
+    fieldStripRestart,
     startFieldStrip,
     FADE,
   );

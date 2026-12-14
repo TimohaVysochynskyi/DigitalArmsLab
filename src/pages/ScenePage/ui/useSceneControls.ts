@@ -13,6 +13,7 @@ export const useSceneControls = (weaponId: string | undefined) => {
   /** Індекс поточного кроку покрокового режиму; null — режим вимкнено. */
   const [stripStep, setStripStep] = useState<number | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
+  const [stripRestart, setStripRestart] = useState(0);
   const [shownWeaponId, setShownWeaponId] = useState(weaponId);
 
   // Скидання стану при переході на іншу одиницю — під час рендера, без ефекту.
@@ -40,6 +41,11 @@ export const useSceneControls = (weaponId: string | undefined) => {
     setStripStep((prev) => (prev === null ? 0 : null));
   }, []);
 
+  const restartFieldStrip = useCallback(() => {
+    setStripStep(0);
+    setStripRestart((signal) => signal + 1);
+  }, []);
+
   const resetView = useCallback(() => {
     if (isAutoRotating) {
       setIsAutoRotating(false);
@@ -63,6 +69,8 @@ export const useSceneControls = (weaponId: string | undefined) => {
     stripStep,
     setStripStep,
     toggleFieldStrip,
+    stripRestart,
+    restartFieldStrip,
     isAutoRotating,
     resetView,
     stopAutoRotate,

@@ -22,6 +22,19 @@ const ScenePage = () => {
   const { data: stripSteps } = useFieldStripSteps(weaponId);
   const controls = useSceneControls(weaponId);
   const stripStep = stripSteps ? controls.stripStep : null;
+  const shownStep =
+    stripSteps && stripStep !== null ? stripSteps[stripStep] : null;
+  const stepAnnouncement =
+    stripSteps && stripStep !== null && shownStep
+      ? [
+          `Крок ${stripStep + 1} з ${stripSteps.length}.`,
+          shownStep.title,
+          shownStep.description,
+          shownStep.note,
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : "";
 
   // Сторінка має власний Loader у в'ювері → стартовий лоадер ховаємо на монтуванні.
   useEffect(() => {
@@ -65,6 +78,7 @@ const ScenePage = () => {
                   ? fieldStripTime(stripSteps, stripStep)
                   : null
               }
+              fieldStripRestart={controls.stripRestart}
               autoRotate={controls.isAutoRotating}
               resetSignal={controls.resetSignal}
               focusOrbit={
@@ -96,12 +110,19 @@ const ScenePage = () => {
               />
             </div>
 
+            {/* Живий регіон стоїть у DOM і до входу в режим — інакше перший крок,
+                що з'являється разом із панеллю, скрінрідер може не озвучити. */}
+            <p className={css.srOnly} aria-live="polite">
+              {stepAnnouncement}
+            </p>
+
             {stripSteps && stripStep !== null && (
               <FieldStripPanel
                 className={css.stripPanel}
                 steps={stripSteps}
                 stepIndex={stripStep}
                 onStepChange={controls.setStripStep}
+                onRestart={controls.restartFieldStrip}
               />
             )}
             <WeaponInfoDrawer

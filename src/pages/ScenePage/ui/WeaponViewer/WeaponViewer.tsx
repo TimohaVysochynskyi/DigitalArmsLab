@@ -19,6 +19,8 @@ type WeaponViewerProps = {
   isDisassembled: boolean;
   /** Ціль кліпу покрокового розбирання, с; null — режим вимкнено. */
   fieldStripTime: number | null;
+  /** Лічильник повтору кроків «Почати спочатку». */
+  fieldStripRestart: number;
   autoRotate: boolean;
   resetSignal: number;
   /** Ракурс поточного кроку розбирання; null — дефолтний вид. */
@@ -34,6 +36,7 @@ const WeaponViewer = ({
   modelUrl,
   isDisassembled,
   fieldStripTime,
+  fieldStripRestart,
   autoRotate,
   resetSignal,
   focusOrbit,
@@ -73,6 +76,7 @@ const WeaponViewer = ({
             url={modelUrl}
             isDisassembled={isDisassembled}
             fieldStripTime={fieldStripTime}
+            fieldStripRestart={fieldStripRestart}
             onAssemblyAvailable={onAssemblyAvailable}
             onFieldStripAvailable={onFieldStripAvailable}
             onMeasure={setProjection}

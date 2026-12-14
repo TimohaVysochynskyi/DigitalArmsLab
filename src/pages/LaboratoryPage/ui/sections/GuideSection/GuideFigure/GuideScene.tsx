@@ -11,6 +11,7 @@ import { MAX_PIXEL_RATIO } from "./guide.config";
 type GuideSceneProps = {
   className?: string;
   isActive: boolean;
+  isPlaying: boolean;
   isTalking: boolean;
   onReady: () => void;
   onContextLost: () => void;
@@ -50,6 +51,7 @@ const ContextLossWatcher = ({ onLost }: { onLost: () => void }) => {
 const GuideScene = ({
   className,
   isActive,
+  isPlaying,
   isTalking,
   onReady,
   onContextLost,
@@ -65,11 +67,15 @@ const GuideScene = ({
         <FrameloopGate isActive={isActive} />
         <ContextLossWatcher onLost={onContextLost} />
 
-        {/* Пресет study: рівне світло, як на рендері-картинці; showcase лишив би солдата
-            силуетом у темряві. */}
+        {/* Пресет study: рівне світло; showcase лишив би солдата силуетом у темряві.
+            guide.webp знята саме з цієї сцени. */}
         <Suspense fallback={null}>
           <StudioEnvironment preset="study" />
-          <SoldierModel isTalking={isTalking} onReady={onReady} />
+          <SoldierModel
+            isPlaying={isPlaying}
+            isTalking={isTalking}
+            onReady={onReady}
+          />
         </Suspense>
       </Canvas>
     </div>

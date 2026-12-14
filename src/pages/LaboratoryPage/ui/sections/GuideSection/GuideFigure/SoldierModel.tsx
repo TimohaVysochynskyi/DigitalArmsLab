@@ -39,6 +39,9 @@ const SoldierModel = ({ isTalking, onReady }: SoldierModelProps) => {
   const { scene, animations } = useGltfModel(GUIDE_MODEL_URL);
   useTunedMaterials(scene, MATERIALS);
 
+  const gl = useThree((state) => state.gl);
+  // Компілювати треба всю сцену: програма залежить від світла й оточення.
+  const stage = useThree((state) => state.scene);
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const size = useThree((state) => state.size);
 
@@ -81,9 +84,20 @@ const SoldierModel = ({ isTalking, onReady }: SoldierModelProps) => {
     }
   }, [camera, size]);
 
+  // Шейдери компілюються паралельно, поки видно картинку, — не на кадрі появи.
   useEffect(() => {
-    onReady();
-  }, [onReady]);
+    let isCurrent = true;
+
+    gl.compileAsync(stage, camera)
+      .catch(() => undefined)
+      .then(() => {
+        if (isCurrent) onReady();
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [gl, stage, camera, onReady]);
 
   useFrame((_, delta) => {
     if (!rig.current) return;

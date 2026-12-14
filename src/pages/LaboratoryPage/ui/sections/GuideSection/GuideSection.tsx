@@ -16,6 +16,11 @@ const GuideSection = ({ weapon }: GuideSectionProps) => {
   /* Пам'ятаємо, ЯКА доріжка грає: плеєр, що зникає разом з озвучкою (дрон), уже не
      скаже «пауза», а гід не має й далі говорити. */
   const [playingUrl, setPlayingUrl] = useState<string | null>(null);
+  const [prevAudioUrl, setPrevAudioUrl] = useState(audioUrl);
+  if (audioUrl !== prevAudioUrl) {
+    setPrevAudioUrl(audioUrl);
+    setPlayingUrl(null);
+  }
   const isTalking = !!audioUrl && playingUrl === audioUrl;
 
   return (

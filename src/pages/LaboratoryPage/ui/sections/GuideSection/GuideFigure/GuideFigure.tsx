@@ -1,7 +1,7 @@
 /* Гід у 3D поверх картинки guide.webp. Картинка лишається, доки модель не готова,
    і назавжди — без WebGL чи після збою. */
 
-import { lazy, Suspense, useCallback, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
 
 import { useIdle } from "@/shared/lib/useIdle";
 import guideImage from "@/assets/images/guide.webp";
@@ -23,7 +23,8 @@ const GuideFigure = ({ className = "", isTalking }: GuideFigureProps) => {
   const isActive = useStageActivity(stageRef);
   // Сторінка спершу малюється з картинкою, 3D-чанк — коли браузер звільниться.
   const isIdle = useIdle();
-  const [canRender3D] = useState(supportsWebGL);
+  // Пробний контекст теж не безкоштовний — лише після простою.
+  const canRender3D = useMemo(() => isIdle && supportsWebGL(), [isIdle]);
   const [isReady, setIsReady] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -47,6 +48,7 @@ const GuideFigure = ({ className = "", isTalking }: GuideFigureProps) => {
               isActive={isActive}
               isTalking={isTalking}
               onReady={handleReady}
+              onContextLost={handleError}
             />
           </Suspense>
         </GuideErrorBoundary>

@@ -26,4 +26,6 @@ export const BOUNDS_VERTEX_STRIDE = 8;
 /** Камера трохи вище середини кадру — як на картинці, видно верх шолома. */
 export const CAMERA_ELEVATION = 0.12;
 
-export const MATERIALS = { envMapIntensity: 0.6, normalScale: 0.9 };
+/* Без normalScale/roughnessBoost: tuneMaterials множить їх на місці, а сцена з кешу
+   useGLTF — кожне повернення на /lab послаблювало б рельєф ще раз. */
+export const MATERIALS = { envMapIntensity: 0.6 };

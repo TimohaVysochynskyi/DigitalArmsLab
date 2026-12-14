@@ -13,6 +13,7 @@ type GuideSceneProps = {
   isActive: boolean;
   isTalking: boolean;
   onReady: () => void;
+  onContextLost: () => void;
 };
 
 /* Канвас у режимі demand: кадри є, лише поки їх просимо. Проп frameloop у рантаймі
@@ -34,7 +35,25 @@ const FrameloopGate = ({ isActive }: { isActive: boolean }) => {
   return null;
 };
 
-const GuideScene = ({ className, isActive, isTalking, onReady }: GuideSceneProps) => {
+/** Втрачений контекст (тиск на пам'ять на телефоні) — назад до картинки. */
+const ContextLossWatcher = ({ onLost }: { onLost: () => void }) => {
+  const canvas = useThree((state) => state.gl.domElement);
+
+  useEffect(() => {
+    canvas.addEventListener("webglcontextlost", onLost);
+    return () => canvas.removeEventListener("webglcontextlost", onLost);
+  }, [canvas, onLost]);
+
+  return null;
+};
+
+const GuideScene = ({
+  className,
+  isActive,
+  isTalking,
+  onReady,
+  onContextLost,
+}: GuideSceneProps) => {
   return (
     <div className={className} aria-hidden="true">
       <Canvas
@@ -44,6 +63,7 @@ const GuideScene = ({ className, isActive, isTalking, onReady }: GuideSceneProps
         style={{ pointerEvents: "none" }}
       >
         <FrameloopGate isActive={isActive} />
+        <ContextLossWatcher onLost={onContextLost} />
 
         {/* Пресет study: рівне світло, як на рендері-картинці; showcase лишив би солдата
             силуетом у темряві. */}

@@ -71,7 +71,7 @@ const WeaponModel = ({
     const sphere = localBoundingSphere(scene);
 
     return {
-      scale: MODEL_RADIUS / (sphere.radius || 1),
+      scale: MODEL_RADIUS / (sphere.radius > 0 ? sphere.radius : 1),
       offset: sphere.center.clone().multiplyScalar(-1) as Vector3,
     };
   }, [scene]);

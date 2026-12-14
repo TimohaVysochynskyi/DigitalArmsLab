@@ -14,7 +14,10 @@
    Про шорсткість. У наших моделях `roughnessFactor` = 1, а справжня шорсткість лежить у
    текстурі, тож ПРОСТО ЗАДАТИ мінімум неможливо — і колишній `minRoughness` тут нічого не
    робив. За специфікацією glTF шорсткість = factor × канал текстури, тому єдиний робочий
-   спосіб зробити поверхню матовішою — підняти сам множник (`roughnessBoost`). */
+   спосіб зробити поверхню матовішою — підняти сам множник (`roughnessBoost`).
+
+   Ідемпотентно: сцена приходить із кешу useGLTF, тож множники рахуються від оригіналів,
+   збережених у `material.userData` при першому виклику, а не від уже налаштованих значень. */
 
 import type { Object3D, Texture } from "three";
 import { Mesh, MeshStandardMaterial } from "three";
@@ -38,6 +41,23 @@ const TEXTURE_SLOTS = [
   "emissiveMap",
 ] as const;
 
+const ORIGINALS_KEY = "tuneMaterialsOriginals";
+
+type Originals = { roughness?: number; normalScale?: [number, number] };
+
+const originalsOf = (material: MeshStandardMaterial): Originals => {
+  const saved = material.userData[ORIGINALS_KEY] as Originals | undefined;
+  if (saved) return saved;
+
+  const originals: Originals = {};
+  if ("roughness" in material) originals.roughness = material.roughness;
+  if (material.normalScale)
+    originals.normalScale = [material.normalScale.x, material.normalScale.y];
+
+  material.userData[ORIGINALS_KEY] = originals;
+  return originals;
+};
+
 export const tuneMaterials = (
   root: Object3D,
   {
@@ -57,10 +77,15 @@ export const tuneMaterials = (
 
     for (const material of materials) {
       const std = material as MeshStandardMaterial;
+      const originals = originalsOf(std);
 
       if ("envMapIntensity" in std) std.envMapIntensity = envMapIntensity;
-      if ("roughness" in std) std.roughness *= roughnessBoost;
-      if (std.normalScale) std.normalScale.multiplyScalar(normalScale);
+      if (originals.roughness !== undefined)
+        std.roughness = originals.roughness * roughnessBoost;
+      if (std.normalScale && originals.normalScale) {
+        const [x, y] = originals.normalScale;
+        std.normalScale.set(x * normalScale, y * normalScale);
+      }
 
       if (anisotropy) {
         for (const slot of TEXTURE_SLOTS) {

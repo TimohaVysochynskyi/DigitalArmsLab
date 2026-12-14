@@ -27,10 +27,10 @@
 | [009](SPEC-009-og-meta.md) | OG-картинка й мета для прев'ю посилань | P2 | — | `index.html` `<head>`, `public/og.jpg` | — | злито | [PR #4](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/4) |
 | [010](SPEC-010-mobile-polish.md) | Телефон: без соцмереж-заглушок у бургері, кнопки сцени ≥44 px | P1 | — | `MobileMenu.tsx`, `MobileMenu.module.css`, `SceneToolbar.module.css` | — | злито | [PR #10](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/10) |
 | [011](SPEC-011-og-image.md) | OG-картинка: розібраний АКМ + слоган Hero + назва | P1 | 009 | `public/og.jpg`, `og:image:alt` в `index.html` | — | злито | [PR #11](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/11) — модель ~50% ширини: у SPEC «60–70%» суперечило квадрату 630×630, пріоритет квадрата |
-| [012](SPEC-012-scene-polish.md) | Сцена: без зайвого скролу, `lvh`, горизонталь телефона, «Почати спочатку» з нуля, `aria-live` | P1 | 005, 010 | `pages/ScenePage/**` (крім drawer) | — | в роботі | сесія `spec-012-scene` |
-| [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | в роботі | сесія `spec-013-home` |
-| [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | в роботі | сесія `spec-014-slider` |
-| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | в роботі | сесія `spec-015-guide-3d` |
+| [012](SPEC-012-scene-polish.md) | Сцена: без зайвого скролу, `lvh`, горизонталь телефона, «Почати спочатку» з нуля, `aria-live` | P1 | 005, 010 | `pages/ScenePage/**` (крім drawer) | — | злито | [PR #12](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/12) |
+| [013](SPEC-013-home-buttons-hero.md) | Головна: «розпочати» → /lab, «гід» → /lab, «дізнатись більше» → /lab/akm; заголовок Hero світліший | P0 | — | `shared/CTAButton/**`, `HeroSection.*`, `AboutSection.*`, `CTASection.tsx` | — | злито | [PR #14](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/14) |
+| [014](SPEC-014-slider-active-state.md) | Слайдер зброї: вибрану картку й стрілки добре видно | P1 | — | `ArsenalSection/WeaponSlider/**` | — | злито | [PR #13](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/13) |
+| [015](SPEC-015-guide-3d.md) | 3D-гід (`soldier.glb` з TactiForge): `Idle`/`Talking` за озвучкою; дрони — «Озвучка готується» | P2 | — | `GuideSection/**`, `models-src/soldier.glb`, `prepare-models.mjs`, `public/models/soldier.ktx2.glb` | — | на рев'ю | [PR #15](https://github.com/TimohaVysochynskyi/DigitalArmsLab/pull/15) |
 
 Чернетки — з аудиту 12.12.2026 (`CLAUDE.md`, «Відомі дефекти»; `docs/research.md`). Перед запуском кожну деталізує планувальник разом із власником.
 
@@ -67,3 +67,15 @@
 - `aria-live` монтується разом із панеллю: «Крок 1 з 8» при вході скрінрідер може не озвучити — дрібниця — PR #9 → SPEC-012
 - ScenePage прокручується (документ 1260 при в'юпорті 900): `.page` має `height: 100vh` + падінги; було й до PR — дрібниця — PR #9. Там же (`ScenePage.module.css:4`) `100vh` замість `lvh` всупереч правилу одиниць висоти — PR #10 → SPEC-012
 - Зона SPEC-005 не включала `features/arsenal/hooks` і `services`, але п. 1 їх вимагав — виконавець додав за патерном фічі; у наступних SPEC зону фічі писати цілком
+- `FieldStripPanel.module.css` (landscape) — у колонці 280 px «Почати спочатку» переноситься на 2 рядки, тексту кроку видно ~90 px, решта прокручується — косметика — PR #12
+- `useFieldStripPlayback.ts:50` — перезапуск ефекту посеред повтору пропустить фазу «зібрати»; на практиці малоймовірно — низька — PR #12
+- Landscape-медіазапит сцени спрацьовує й на низькому широкому вікні десктопа (1440×480) — прийнятно — низька — PR #12
+- `WeaponSlider.module.css` `.slide { outline: none }` — фокус клавіатури на активній картці не видно — низька — PR #13
+- Трек слайдера їде 0.45 с і при `prefers-reduced-motion` (rebase безкінечності чекає `transitionend`) — низька — PR #13
+- `AboutSection.module.css` — Safari < 17.6 не знає `safe`: текст кнопки гіда на ~1 px вище — косметика — PR #14
+- **`shared/Scene3D/tuneMaterials.ts:56` — `normalScale`/`roughness` множаться на місці на закешованій сцені: кожне повторне монтування (Лаб → `/lab/akm` → назад → знову) послаблює рельєф АКМ (0.9 → 0.81 → …) — середня** (зберігати оригінали в `userData`) — PR #15
+- Поява 3D-гіда — довга задача 0.3–0.6 с при CPU×4; спробувати прогрів `initTexture`, як `SceneWarmup` — низька–середня — PR #15
+- `GuideScene.tsx` копіює `FrameloopGate` і `useSceneActivity` — винести в `shared` — низька — PR #15
+- `LaboratoryPage.tsx:15` — коментар «Немає важкого 3D» тепер неточний — низька — PR #15
+- `GuideSection.tsx` — поки `weapon === null`, під описом ні плеєра, ні напису — низька — PR #15
+- Ліцензія моделі солдата невідома (анімації Mixamo — безкоштовні) — з'ясувати до монетизації разом з іншими — PR #15
